@@ -3,6 +3,17 @@
 Formato: versión del paquete, fecha, versión de la política de gobernanza del
 MCP que cumple, qué cambió y qué se probó.
 
+## 1.0.2 (2026-12-02)
+
+Servidor MCP v1.0.36.
+
+- Regla 6 de las cinco skills: si las instrucciones del MCP dicen «BUEN USO
+  (admin)», el usuario es admin y puede pedir listados, exportaciones y bases
+  completas.
+- `de-chat-a-reporte`: con un admin no frena ni manda al Backoffice; ejecuta
+  por bloques con el MCP y sólo ofrece el ticket si quiere repetirlo. El riesgo
+  lo avisa el servidor por correo a los otros admins.
+
 ## 1.0.1 (2026-11-09)
 
 Gobernanza del MCP: v0.4. Servidor MCP v1.0.19.
