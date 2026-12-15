@@ -36,7 +36,7 @@ de herramientas. Respeta los permisos de la sesión. En caso de faltar alguna,
 indica cuál falta y ofrece el resumen permitido. No solicites credenciales.
 
 1. Confirma el intervalo, la tienda si aplica y si se busca el cobro o la
-   emisión. Consulta el resumen y revisa la cobertura. Distingue pagos del
+   emisión. Consulta el resumen y, en la conciliación, la vista `calidad`. Distingue pagos del
    comprador, ventas del POS y liquidaciones. Conserva cada moneda por separado.
 2. Usa `exportar_reporte` con los mismos filtros. Elige la vista del archivo y
    omite `cursor`. Este ejemplo sintético descarga las facturas por día de cobro.
@@ -56,8 +56,10 @@ indica cuál falta y ofrece el resumen permitido. No solicites credenciales.
    origen con `vista` igual a `detalle`. Omite `medio` y `fecha`, propios del
    listado de facturas. Separa la factura normalizada del cruce por sufijo.
    Para revisar diferencias comprueba el indicador de acuerdo de importe.
-   Para cuotas elige la vista `pagos_comprador` o `excepciones_pagos` y filtra por
-   fecha de movimiento y moneda. Revisa el corte publicado de cada fuente.
+   Para cuotas elige la vista `pagos_comprador_detalle` o `excepciones_pagos` y
+   filtra por fecha de movimiento y moneda. En estas vistas
+   `exportado.control` viene por moneda: compara cada moneda por separado. Si
+   el rango pasa de `cubierto_hasta_pagos`, lo posterior no está cargado.
    Mantén las excepciones fuera del total de pagos vinculados.
 4. Si el resultado supera el límite de Excel de la herramienta, usa CSV.
    Verifica `corte_datos`, `exportado.filas_datos` y `exportado.control`. Si

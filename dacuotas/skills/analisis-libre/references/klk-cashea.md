@@ -40,9 +40,15 @@ hacia KLK. El número de factura puede repetirse en otra tienda o fecha. Si
 hay varias órdenes candidatas, conserva la ambigüedad. No atribuyas el importe
 de una orden a todas las candidatas.
 
-- Usa la vista `cobertura` para comprobar cada tienda y mes. Si faltan datos o
-  un mapa fiable, indica qué queda sin medir. Con cobertura parcial, una clave
-  que no se pudo comparar no prueba que falte una orden del proveedor.
+- Usa la vista `calidad` para comprobar cada sucursal y mes. Suma los conteos
+  antes de calcular porcentajes. Las candidatas incluyen las ambiguas; las
+  únicas, no. Si faltan datos o un mapa fiable, indica qué queda sin medir. Una
+  clave que no se pudo comparar no prueba que falte una orden del proveedor.
+
+```json
+{"desde":"2026-06-01","hasta":"2026-06-30","vista":"calidad"}
+```
+
 - Mantén `unica_factura` y `unica_sufijo` en grupos separados. El número final
   aporta evidencia más débil que la factura completa normalizada. Un importe
   coincidente no demuestra que se trate de la misma orden.
@@ -63,12 +69,24 @@ del movimiento, incluso cuando la orden se creó en otro mes.
 {"desde":"2026-06-01","hasta":"2026-06-30","vista":"pagos_comprador","moneda":"VES"}
 ```
 
+Para ver esos pagos uno a uno, usa `pagos_comprador_detalle` con los mismos
+filtros. El resumen trae una fila TOTAL por moneda; no las sumes entre sí.
+
+```json
+{"desde":"2026-06-01","hasta":"2026-06-30","vista":"pagos_comprador_detalle","moneda":"USD"}
+```
+
 Consulta `excepciones_pagos` por separado. Usa el archivo, la hoja y la fila de
 origen para localizar cada movimiento pendiente de revisión.
 
 ```json
 {"desde":"2026-06-01","hasta":"2026-06-30","vista":"excepciones_pagos","moneda":"VES"}
 ```
+
+Para un solo estado, añade `estado` (por ejemplo `redondeada_candidata`). La
+`orden_propuesta` de una excepción es una pista, no un enlace: no la sumes a
+los pagos vinculados. Si la respuesta trae `aviso`, el rango pasa de
+`cubierto_hasta_pagos`: lo posterior no está cargado, no es un cero.
 
 Revisa la fecha de movimiento y la moneda original. Si un pago abarca varias
 cuotas, cuenta el importe una vez. Mantén separados USD y VES. Sumar un importe
