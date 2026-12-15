@@ -1,15 +1,16 @@
 ---
 name: de-chat-a-reporte
-description: Convierte una pregunta repetida del MCP de Da+Cuotas en un pedido de reporte del Backoffice o envío programado, redacta el ticket de Linear con objetivo, fuente, métrica, período, moneda, cortes, frecuencia y responsable de validar. Úsala cuando el usuario repita una consulta, diga «todos los días», «mándame», «exporta», «pásame la base» o cuando una respuesta traiga aviso de consulta recurrente.
+description: Exporta a Excel o CSV las facturas KLK y la conciliación de Cashea con las herramientas del rol. Se usa para descargar un listado completo o convertir una consulta recurrente de Da+Cuotas en un pedido de reporte del Backoffice o envío programado con un ticket de Linear.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.0.0'
+  version: '1.1.0'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
 # De chat a reporte
 
-El MCP es para explorar una vez. Lo que se repite va al Backoffice.
+Para una descarga puntual, comprueba si el rol dispone de una exportación
+específica. Para una entrega recurrente, prepara el pedido de automatización.
 
 **Admin:** si las instrucciones del MCP dicen «BUEN USO (admin)», esta skill no
 frena nada. Un «exporta», «pásame la base» o un listado de muchas cédulas se
@@ -28,6 +29,46 @@ quiere que se repita solo, ofrece el ticket de reporte, sin bloquear la consulta
 7. Si el usuario la va a comunicar fuera de su área: «validar con el área dueña y pasar por el Backoffice».
 8. Si la misma pregunta se repite o piden «todos los días», usa esta skill.
 
+## Descargar un reporte puntual de KLK o Cashea
+
+Si la sesión ofrece `exportar_reporte` y la consulta de origen, usa ese par
+de herramientas. Respeta los permisos de la sesión. En caso de faltar alguna,
+indica cuál falta y ofrece el resumen permitido. No solicites credenciales.
+
+1. Confirma el intervalo, la tienda si aplica y si se busca el cobro o la
+   emisión. Consulta el resumen y, en la conciliación, la vista `calidad`. Distingue pagos del
+   comprador, ventas del POS y liquidaciones. Conserva cada moneda por separado.
+2. Usa `exportar_reporte` con los mismos filtros. Elige la vista del archivo y
+   omite `cursor`. Este ejemplo sintético descarga las facturas por día de cobro.
+
+```json
+{
+  "herramienta": "klk_facturas_por_pago",
+  "parametros": {
+    "desde": "2026-06-15", "hasta": "2026-06-15",
+    "medio": "CASHEA", "fecha": "cobro", "vista": "detalle"
+  },
+  "formato": "xlsx"
+}
+```
+
+3. Para la conciliación usa `klk_conciliacion_cashea` como herramienta de
+   origen con `vista` igual a `detalle`. Omite `medio` y `fecha`, propios del
+   listado de facturas. Separa la factura normalizada del cruce por sufijo.
+   Para revisar diferencias comprueba el indicador de acuerdo de importe.
+   Para cuotas elige la vista `pagos_comprador_detalle` o `excepciones_pagos` y
+   filtra por fecha de movimiento y moneda. En estas vistas
+   `exportado.control` viene por moneda: compara cada moneda por separado. Si
+   el rango pasa de `cubierto_hasta_pagos`, lo posterior no está cargado.
+   Mantén las excepciones fuera del total de pagos vinculados.
+4. Si el resultado supera el límite de Excel de la herramienta, usa CSV.
+   Verifica `corte_datos`, `exportado.filas_datos` y `exportado.control`. Si
+   cambió el corte, repite el control con el mismo corte del archivo. Excluye la
+   fila TOTAL al sumar. Una página del chat puede contener solo parte del detalle.
+5. Indica al solicitante cómo encontrar el fichero en su carpeta privada de
+   S3 con el perfil autorizado. Usa los datos y la vigencia de la respuesta.
+   Evita publicar enlaces de acceso, reenviar el archivo o programar envíos.
+
 ## Decisión simple
 
 | Situación                                      | Camino                                                            |
@@ -35,10 +76,11 @@ quiere que se repita solo, ofrece el ticket de reporte, sin bloquear la consulta
 | Se pregunta una vez                            | MCP                                                               |
 | Se vuelve a preguntar esta semana              | Reporte del Backoffice o envío programado: ticket en Linear       |
 | Se va a comunicar fuera del área o a Dirección | Validación del área dueña y Backoffice                            |
-| Exportación o listado nominativo               | Backoffice o administrador autorizado, sólo para el caso concreto |
+| Descarga puntual de KLK o Cashea habilitada    | Exportación privada del MCP con el rol autorizado                 |
+| Otras exportaciones o listados nominativos     | Backoffice o administrador autorizado, sólo para el caso concreto |
 | Lo pide un admin («BUEN USO (admin)»)          | MCP directo, por bloques; ticket sólo si quiere repetirlo         |
 
-## Pasos
+## Pasos para un reporte recurrente
 
 1. No ejecutes la consulta otra vez (salvo admin: ver arriba).
 2. Rellena `references/plantilla-linear.md` con lo que ya sabes de la
