@@ -67,6 +67,11 @@ ese `descarga_id`: la respuesta trae el archivo adjunto. Reglas:
   repite `compras_diario` con `exportar=true`.
 - No hay enlaces ni URL. No ofrezcas enviar el archivo por correo ni subirlo a
   otro sitio.
+- Si tu cliente no guarda el adjunto como archivo (Codex lo muestra como texto
+  base64), no llames `compras_descargar` ni pegues ese texto. Dale a la persona
+  el `descarga_id` solo a ella y dile que ejecute en su máquina
+  `python3 scripts/descargar_compras.py` del repo `damasco-dwh-mcp` (pide su
+  login de Damasco en el navegador y el `descarga_id`, y guarda el xlsx).
 
 - Es preliminar hasta que Contabilidad y Tesorería den su conformidad. Dilo
   siempre.
