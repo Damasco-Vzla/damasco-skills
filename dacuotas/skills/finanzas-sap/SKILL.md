@@ -3,7 +3,7 @@ name: finanzas-sap
 description: Contabilidad de SAP de Damasco, libro mayor, balance de comprobación, resultado del mes por rubro, cuentas por cobrar y por pagar, trazar una factura o un pago. Úsala ante «mayor», «balance», «cuánto vendimos o gastamos en el mes contable», «CxC», «CxP», «traza este documento». Una sociedad por consulta.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.0.0'
+  version: '1.1.0'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
@@ -41,9 +41,35 @@ Contabilidad.
 | Cuentas por cobrar o por pagar a una fecha                       | `cxc`, `cxp`                                                                                      |
 | Trazar facturas, notas de crédito, compras, cobros o pagos       | `trazar_documento` con varios `docentries` del mismo tipo juntos, nunca una llamada por documento |
 | Qué historia contable hay cargada                                | `cobertura_datos`                                                                                 |
+| Compras, gastos y pagos de un día (relación diaria de Contraloría) | `compras_diario` (`sociedad`, `fecha`, `vista`, `pagina`); ver abajo                            |
 
 Usa estas herramientas antes que SQL libre. Sólo si ninguna responde, pasa a
 `analisis-libre`.
+
+## Relación diaria de compras y gastos
+
+`compras_diario` da, para una sociedad y un día contable, una de estas vistas:
+`resumen`, `facturas`, `lineas`, `pagos`, `aplicaciones`, `vencimientos` o
+`control`. Es la misma capa que el Excel diario de Contraloría.
+
+- Es preliminar hasta que Contabilidad y Tesorería den su conformidad. Dilo
+  siempre.
+- Si una invariante da `DIF`, el servidor no devuelve datos: no lo reintentes
+  ni lo rellenes con otra herramienta. Avisa a TI.
+- Los campos que SAP no tiene salen como «no disponible en la fuente» con su
+  motivo. Nunca los infieras ni los pongas en cero.
+- Movimiento del día y saldos van aparte. El saldo pendiente es a la fecha de
+  carga, no al cierre del día pedido.
+- La diferencia entre las líneas y el total de una factura se llama «gastos
+  adicionales no cargados o sin explicar». No la llames flete.
+- Una sociedad sin aplicaciones de pago puede ser real (pagos a cuenta, sin
+  factura asociada). Dilo así, no como falta de datos.
+- Si la piden todos los días, no la repitas por chat: el Excel diario es el
+  reporte. Usa `de-chat-a-reporte` solo si falta algo que no trae.
+
+Ejemplo (datos inventados): «Sociedad Productiva, 2026-01-05, vista resumen:
+12 facturas y 30 líneas en VES; 2 anuladas, aparte. Preliminar, corte de SAP
+del 2026-01-06».
 
 ## Reglas contables
 
