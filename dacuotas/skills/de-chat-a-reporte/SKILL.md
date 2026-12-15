@@ -45,18 +45,19 @@ indica cuál falta y ofrece el resumen permitido. No solicites credenciales.
 {
   "herramienta": "klk_facturas_por_pago",
   "parametros": {
-    "desde": "2025-01-15", "hasta": "2025-01-15",
+    "desde": "2026-06-15", "hasta": "2026-06-15",
     "medio": "CASHEA", "fecha": "cobro", "vista": "detalle"
   },
   "formato": "xlsx"
 }
 ```
 
-3. Para descargar diferencias, usa `klk_conciliacion_cashea` como herramienta
-   de origen con `vista` igual a `detalle` y `estado` igual a `diferencia`.
-   Omite `medio` y `fecha`, propios del listado de facturas.
+3. Para la conciliación usa `klk_conciliacion_cashea` como herramienta de
+   origen con `vista` igual a `detalle`. Omite `medio` y `fecha`, propios del
+   listado de facturas. Separa la factura normalizada del cruce por sufijo.
+   Para revisar diferencias comprueba el indicador de acuerdo de importe.
    Para cuotas elige la vista `pagos_comprador` o `excepciones_pagos` y filtra por
-   fecha de movimiento y moneda. En excepciones puedes acotar por `estado_cruce`.
+   fecha de movimiento y moneda. Revisa el corte publicado de cada fuente.
    Mantén las excepciones fuera del total de pagos vinculados.
 4. Si el resultado supera el límite de Excel de la herramienta, usa CSV.
    Verifica `corte_datos`, `exportado.filas_datos` y `exportado.control`. Si

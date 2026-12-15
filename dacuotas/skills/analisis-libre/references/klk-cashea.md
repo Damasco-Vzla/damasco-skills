@@ -9,7 +9,7 @@ fechas incluidas. Si falta un día, indica hasta dónde llega cada fuente.
 Para «¿cuánto se cobró con Cashea por tienda?» llama a `klk_facturas_por_pago`.
 
 ```json
-{"desde":"2025-01-15","hasta":"2025-01-15","fecha":"cobro","medio":"CASHEA","vista":"resumen"}
+{"desde":"2026-06-15","hasta":"2026-06-15","fecha":"cobro","medio":"CASHEA","vista":"resumen"}
 ```
 
 Para ver las facturas emitidas ese día, cambia `fecha` a `emision` y `vista` a
@@ -25,13 +25,14 @@ total mayor que la parte cobrada con Cashea. No sumes ambos importes.
 Empieza con `klk_conciliacion_cashea` por tienda y mes.
 
 ```json
-{"desde":"2025-01-01","hasta":"2025-01-31","vista":"resumen"}
+{"desde":"2026-06-01","hasta":"2026-06-30","vista":"resumen"}
 ```
 
-Para investigar solo las diferencias de importe usa la misma herramienta.
+Para investigar las diferencias de importe, solicita el detalle y comprueba
+el indicador de acuerdo de importe en las referencias con un único candidato.
 
 ```json
-{"desde":"2025-01-01","hasta":"2025-01-31","vista":"detalle","estado":"diferencia"}
+{"desde":"2026-06-01","hasta":"2026-06-30","vista":"detalle"}
 ```
 
 Revisa aparte la vista `huerfanos` para el sentido inverso, desde el proveedor
@@ -39,8 +40,15 @@ hacia KLK. El número de factura puede repetirse en otra tienda o fecha. Si
 hay varias órdenes candidatas, conserva la ambigüedad. No atribuyas el importe
 de una orden a todas las candidatas.
 
-- Si falta cobertura o un mapa de tiendas fiable, indica qué queda sin medir.
-- Con cobertura parcial, limita las conclusiones al intervalo disponible.
+- Usa la vista `cobertura` para comprobar cada tienda y mes. Si faltan datos o
+  un mapa fiable, indica qué queda sin medir. Con cobertura parcial, una clave
+  que no se pudo comparar no prueba que falte una orden del proveedor.
+- Mantén `unica_factura` y `unica_sufijo` en grupos separados. El número final
+  aporta evidencia más débil que la factura completa normalizada. Un importe
+  coincidente no demuestra que se trate de la misma orden.
+- Informa cuántas referencias se pudieron vincular sobre el total y, dentro
+  de cada grupo, en cuántas coincidió el importe. Excluye las ambiguas de las
+  sumas de importes vinculados.
 - Para un cruce válido, contrasta la parte cobrada por Cashea en KLK con la
   venta del proveedor menos lo pagado en caja. Expresa la diferencia con el
   signo que devuelve la herramienta. Separa anulaciones y notas de crédito.
@@ -52,14 +60,14 @@ vinculados por mes, tienda y moneda. Aquí el intervalo corresponde a la fecha
 del movimiento, incluso cuando la orden se creó en otro mes.
 
 ```json
-{"desde":"2025-01-01","hasta":"2025-01-31","vista":"pagos_comprador","moneda":"VES"}
+{"desde":"2026-06-01","hasta":"2026-06-30","vista":"pagos_comprador","moneda":"VES"}
 ```
 
-Consulta `excepciones_pagos` por separado. Usa la fila de origen para localizar
-el registro en el libro. Con este filtro se obtienen los pagos sin orden.
+Consulta `excepciones_pagos` por separado. Usa el archivo, la hoja y la fila de
+origen para localizar cada movimiento pendiente de revisión.
 
 ```json
-{"desde":"2025-01-01","hasta":"2025-01-31","vista":"excepciones_pagos","moneda":"VES","estado_cruce":"sin_orden"}
+{"desde":"2026-06-01","hasta":"2026-06-30","vista":"excepciones_pagos","moneda":"VES"}
 ```
 
 Revisa la fecha de movimiento y la moneda original. Si un pago abarca varias
