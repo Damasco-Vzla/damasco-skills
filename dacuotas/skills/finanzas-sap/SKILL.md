@@ -58,20 +58,24 @@ ni finanzas, ni otro miembro del mismo rol la tienen. Si no aparece en tus
 herramientas, no tienes el alta: no la busques por SQL libre ni por otra vía.
 
 Para el Excel, llama `compras_diario` con `exportar=true`. Devuelve un
-`descarga_id` que caduca en 15 minutos. Después llama `compras_descargar` con
-ese `descarga_id`: la respuesta trae el archivo adjunto. Reglas:
+`descarga_id` que caduca en 15 minutos y las instrucciones de descarga. El
+Excel NO llega al chat: lo baja la persona en su equipo. Dale estos pasos:
 
-- El `descarga_id` es solo de quien hizo la consulta. No lo copies a otra
-  persona ni lo pongas en un mensaje: para otra persona no sirve.
-- Si los datos o el corte cambiaron desde la consulta, la descarga se rechaza:
-  repite `compras_diario` con `exportar=true`.
+1. Abrir la terminal en la carpeta que dejó TI y ejecutar
+   `python3 descargar_compras.py`.
+2. Iniciar sesión en el navegador con su cuenta de Damasco.
+3. Pegar el `descarga_id` cuando lo pida. El Excel queda en esa carpeta.
+
+Reglas:
+
+- El `descarga_id` es solo de quien hizo la consulta. Para otra persona no
+  sirve: no lo copies a nadie más.
+- `compras_descargar` desde el chat solo confirma el recibo (sociedad, fecha,
+  caducidad). No trae el archivo; no insistas ni busques otra vía.
+- Si dice «desconocido o caducado» o que los datos cambiaron, repite
+  `compras_diario` con `exportar=true`.
 - No hay enlaces ni URL. No ofrezcas enviar el archivo por correo ni subirlo a
   otro sitio.
-- Si tu cliente no guarda el adjunto como archivo (Codex lo muestra como texto
-  base64), no llames `compras_descargar` ni pegues ese texto. Dale a la persona
-  el `descarga_id` solo a ella y dile que ejecute en su máquina
-  `python3 scripts/descargar_compras.py` del repo `damasco-dwh-mcp` (pide su
-  login de Damasco en el navegador y el `descarga_id`, y guarda el xlsx).
 
 - Es preliminar hasta que Contabilidad y Tesorería den su conformidad. Dilo
   siempre.
