@@ -1,6 +1,6 @@
 ---
 name: finanzas-sap
-description: Contabilidad de SAP de Damasco, libro mayor, balance de comprobación, resultado del mes por rubro, cuentas por cobrar y por pagar, trazar una factura o un pago. Úsala ante «mayor», «balance», «cuánto vendimos o gastamos en el mes contable», «CxC», «CxP», «traza este documento». Una sociedad por consulta.
+description: Contabilidad de SAP de Damasco, libro mayor, balance de comprobación, resultado del mes por rubro, cuentas por cobrar y por pagar, trazar una factura o un pago, relación diaria de compras, gastos y pagos de un día. Úsala ante «mayor», «balance», «cuánto vendimos o gastamos en el mes contable», «CxC», «CxP», «traza este documento», «compras del día», «relación de gastos y compras diarias». Una sociedad por consulta.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
   version: '1.1.0'
