@@ -9,11 +9,14 @@ Gobernanza del MCP v0.4. Las funciones disponibles dependen del rol y del
 catálogo publicado por el servidor.
 
 - `analisis-libre` explica cómo contrastar facturas KLK con órdenes de Cashea,
-  interpretar pagos del comprador y revisar coberturas y casos ambiguos.
+  interpretar pagos del comprador por moneda, revisar la vista `calidad` y
+  los casos ambiguos, y leer `cubierto_hasta_pagos` sin convertirlo en cero.
 - `de-chat-a-reporte` describe la descarga puntual en CSV o Excel, sus
   controles y la diferencia entre una página de detalle y el reporte completo.
 - Se comprobaron los parámetros de consulta de facturas y órdenes, los
-  manifiestos y la inclusión de la referencia en la guía que lee el MCP.
+  manifiestos y la inclusión de la referencia en la guía que lee el MCP. Los
+  ejemplos JSON de las guías se validan contra el servidor de la rama del
+  ítem 155.
 
 ## 1.0.2 (2026-12-02)
 
