@@ -41,7 +41,7 @@ Contabilidad.
 | Cuentas por cobrar o por pagar a una fecha                       | `cxc`, `cxp`                                                                                      |
 | Trazar facturas, notas de crédito, compras, cobros o pagos       | `trazar_documento` con varios `docentries` del mismo tipo juntos, nunca una llamada por documento |
 | Qué historia contable hay cargada                                | `cobertura_datos`                                                                                 |
-| Compras, gastos y pagos de un día (relación diaria de Contraloría) | `compras_diario` (`sociedad`, `fecha`, `vista`, `pagina`); ver abajo                            |
+| Compras, gastos y pagos de un día (relación diaria de Contraloría) | `compras_diario` (`sociedad`, `fecha`, `vista`, `pagina`, `exportar`); ver abajo                |
 
 Usa estas herramientas antes que SQL libre. Sólo si ninguna responde, pasa a
 `analisis-libre`.
@@ -51,6 +51,22 @@ Usa estas herramientas antes que SQL libre. Sólo si ninguna responde, pasa a
 `compras_diario` da, para una sociedad y un día contable, una de estas vistas:
 `resumen`, `facturas`, `lineas`, `pagos`, `aplicaciones`, `vencimientos` o
 `control`. Es la misma capa que el Excel diario de Contraloría.
+
+Acceso nominal: solo la ven las personas de Contraloría con alta propia
+(rol `contraloria-compras` o `conciliacion-cashea` más su identidad). Ni admin,
+ni finanzas, ni otro miembro del mismo rol la tienen. Si no aparece en tus
+herramientas, no tienes el alta: no la busques por SQL libre ni por otra vía.
+
+Para el Excel, llama `compras_diario` con `exportar=true`. Devuelve un
+`descarga_id` que caduca en 15 minutos. Después llama `compras_descargar` con
+ese `descarga_id`: la respuesta trae el archivo adjunto. Reglas:
+
+- El `descarga_id` es solo de quien hizo la consulta. No lo copies a otra
+  persona ni lo pongas en un mensaje: para otra persona no sirve.
+- Si los datos o el corte cambiaron desde la consulta, la descarga se rechaza:
+  repite `compras_diario` con `exportar=true`.
+- No hay enlaces ni URL. No ofrezcas enviar el archivo por correo ni subirlo a
+  otro sitio.
 
 - Es preliminar hasta que Contabilidad y Tesorería den su conformidad. Dilo
   siempre.
@@ -64,8 +80,8 @@ Usa estas herramientas antes que SQL libre. Sólo si ninguna responde, pasa a
   adicionales no cargados o sin explicar». No la llames flete.
 - Una sociedad sin aplicaciones de pago puede ser real (pagos a cuenta, sin
   factura asociada). Dilo así, no como falta de datos.
-- Si la piden todos los días, no la repitas por chat: el Excel diario es el
-  reporte. Usa `de-chat-a-reporte` solo si falta algo que no trae.
+- Si la piden todos los días, no la repitas por chat: baja el Excel con
+  `exportar=true`. Usa `de-chat-a-reporte` solo si falta algo que no trae.
 
 Ejemplo (datos inventados): «Sociedad Productiva, 2026-01-05, vista resumen:
 12 facturas y 30 líneas en VES; 2 anuladas, aparte. Preliminar, corte de SAP
