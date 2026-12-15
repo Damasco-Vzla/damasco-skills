@@ -74,6 +74,9 @@ Reglas:
   caducidad). No trae el archivo; no insistas ni busques otra vía.
 - Si dice «desconocido o caducado» o que los datos cambiaron, repite
   `compras_diario` con `exportar=true`.
+- Si el descargador dice que SAP tardó, se vuelve a ejecutar con el mismo
+  código mientras no caduque. Si falta configuración, la da TI (va en
+  `descargar_compras.json` junto al script).
 - No hay enlaces ni URL. No ofrezcas enviar el archivo por correo ni subirlo a
   otro sitio.
 
