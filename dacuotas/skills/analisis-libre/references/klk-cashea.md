@@ -1,0 +1,80 @@
+# Cómo cruzar KLK y Cashea
+
+Usa solo las herramientas que el MCP muestra en la sesión. Las fechas de los
+ejemplos son ficticias. Sustitúyelas por el intervalo solicitado, con las dos
+fechas incluidas. Si falta un día, indica hasta dónde llega cada fuente.
+
+## 1. Facturas que se cobraron con Cashea
+
+Para «¿cuánto se cobró con Cashea por tienda?» llama a `klk_facturas_por_pago`.
+
+```json
+{"desde":"2025-01-15","hasta":"2025-01-15","fecha":"cobro","medio":"CASHEA","vista":"resumen"}
+```
+
+Para ver las facturas emitidas ese día, cambia `fecha` a `emision` y `vista` a
+`detalle`. Para limitar la consulta a una sucursal, añade el identificador de
+KLK en `tienda` como texto. Conserva los ceros iniciales.
+
+Una factura puede tener varias líneas del mismo medio. Separa las referencias
+sin cabecera, anuladas y con nota de crédito. Una factura mixta puede tener un
+total mayor que la parte cobrada con Cashea. No sumes ambos importes.
+
+## 2. Cobro de KLK frente a la orden de Cashea
+
+Empieza con `klk_conciliacion_cashea` por tienda y mes.
+
+```json
+{"desde":"2025-01-01","hasta":"2025-01-31","vista":"resumen"}
+```
+
+Para investigar solo las diferencias de importe usa la misma herramienta.
+
+```json
+{"desde":"2025-01-01","hasta":"2025-01-31","vista":"detalle","estado":"diferencia"}
+```
+
+Revisa aparte la vista `huerfanos` para el sentido inverso, desde el proveedor
+hacia KLK. El número de factura puede repetirse en otra tienda o fecha. Si
+hay varias órdenes candidatas, conserva la ambigüedad. No atribuyas el importe
+de una orden a todas las candidatas.
+
+- Si falta cobertura o un mapa de tiendas fiable, indica qué queda sin medir.
+- Con cobertura parcial, limita las conclusiones al intervalo disponible.
+- Para un cruce válido, contrasta la parte cobrada por Cashea en KLK con la
+  venta del proveedor menos lo pagado en caja. Expresa la diferencia con el
+  signo que devuelve la herramienta. Separa anulaciones y notas de crédito.
+
+## 3. Cuotas del comprador
+
+En `klk_conciliacion_cashea`, selecciona `pagos_comprador` para agrupar pagos
+vinculados por mes, tienda y moneda. Aquí el intervalo corresponde a la fecha
+del movimiento, incluso cuando la orden se creó en otro mes.
+
+```json
+{"desde":"2025-01-01","hasta":"2025-01-31","vista":"pagos_comprador","moneda":"VES"}
+```
+
+Consulta `excepciones_pagos` por separado. Usa la fila de origen para localizar
+el registro en el libro. Con este filtro se obtienen los pagos sin orden.
+
+```json
+{"desde":"2025-01-01","hasta":"2025-01-31","vista":"excepciones_pagos","moneda":"VES","estado_cruce":"sin_orden"}
+```
+
+Revisa la fecha de movimiento y la moneda original. Si un pago abarca varias
+cuotas, cuenta el importe una vez. Mantén separados USD y VES. Sumar un importe
+con su equivalente duplicaría el pago.
+
+Una referencia formada solo por ceros no acredita una factura.
+Si un archivo perdió dígitos del número de orden, una candidata por tienda,
+factura y fecha queda pendiente de verificación. Informa aparte los pagos sin
+orden, las facturas discordantes y los pagos anteriores a la compra. No uses
+las cuotas para calcular cuánto liquidó el proveedor a la empresa.
+
+## 4. Control de entrega
+
+Informa las fuentes, fechas de corte, coincidencias, diferencias y excepciones.
+Si `truncado` es verdadero, hay más filas. Continúa con el `cursor` devuelto y
+los filtros originales. Si cambia el corte, reinicia la consulta antes de unir
+páginas. Para Excel o CSV sigue la guía `de-chat-a-reporte`.

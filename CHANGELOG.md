@@ -3,6 +3,18 @@
 Formato: versión del paquete, fecha, versión de la política de gobernanza del
 MCP que cumple, qué cambió y qué se probó.
 
+## 1.1.0 (2026-12-15)
+
+Gobernanza del MCP v0.4. Las funciones disponibles dependen del rol y del
+catálogo publicado por el servidor.
+
+- `analisis-libre` explica cómo contrastar facturas KLK con órdenes de Cashea,
+  interpretar pagos del comprador y revisar coberturas y casos ambiguos.
+- `de-chat-a-reporte` describe la descarga puntual en CSV o Excel, sus
+  controles y la diferencia entre una página de detalle y el reporte completo.
+- Se comprobaron los parámetros de consulta de facturas y órdenes, los
+  manifiestos y la inclusión de la referencia en la guía que lee el MCP.
+
 ## 1.0.2 (2026-12-02)
 
 Servidor MCP v1.0.36.

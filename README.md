@@ -60,9 +60,9 @@ Por cliente, a mano:
 | ------------------- | ---------------------------------------------------------------- |
 | `como-vamos`        | Foto del negocio y seguimiento diario                            |
 | `ficha-cliente`     | Una persona por cédula; sólo roles con datos de personas         |
-| `analisis-libre`    | Cruces y cálculos con SQL cuando no hay herramienta              |
+| `analisis-libre`    | Facturas KLK, conciliación con Cashea y cálculos con SQL          |
 | `finanzas-sap`      | Mayor, balance, resultado por rubro, CxC, CxP, trazar documentos |
-| `de-chat-a-reporte` | Convertir una pregunta repetida en un reporte del Backoffice     |
+| `de-chat-a-reporte` | Exportar reportes habilitados y preparar pedidos recurrentes     |
 
 ## Buenas preguntas
 
@@ -80,6 +80,9 @@ y moneda.
    para ver cuánto cupo no se usa.»
 6. «Resultado del mes contable de octubre de la sociedad Productiva, por
    rubro, en moneda local y de sistema.»
+7. «Compara los cobros de ayer en KLK con las órdenes de Cashea por tienda.
+   Separa pagos mixtos y referencias ambiguas. Exporta las diferencias en Excel
+   si mi perfil lo permite.»
 
 ## Qué no hacer
 

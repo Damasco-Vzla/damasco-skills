@@ -1,16 +1,16 @@
 ---
 name: analisis-libre
-description: Análisis ad hoc con SQL sobre el espejo de Da+Cuotas cuando ninguna herramienta predefinida responde, cruces, cohortes, distribuciones, hipótesis, insights de CredoLab. Úsala ante «calcula», «cruza», «qué porcentaje», «distribución», «compara». Marca cada resultado como cálculo al vuelo.
+description: Analiza facturas de KLK, cruza cobros con órdenes de Cashea y distingue ventas, cuotas del comprador y liquidaciones. Se usa para conciliar por tienda, revisar diferencias y pagos mixtos o calcular cohortes, distribuciones e indicadores de CredoLab con SQL si ninguna herramienta responde.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.0.0'
+  version: '1.1.0'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
 # Análisis libre
 
-SQL de sólo lectura con `consultar_sql`. Es el último recurso: las cifras de las
-herramientas predefinidas están verificadas y las tuyas no.
+Elige primero la herramienta de negocio disponible para el rol. Recurre a
+`consultar_sql` para cálculos de solo lectura que el catálogo no resuelva.
 
 ## Reglas fijas
 
@@ -23,7 +23,29 @@ herramientas predefinidas están verificadas y las tuyas no.
 7. Si el usuario la va a comunicar fuera de su área: «validar con el área dueña y pasar por el Backoffice».
 8. Si la misma pregunta se repite o piden «todos los días», usa la skill `de-chat-a-reporte`.
 
-## Pasos
+## Facturas KLK y Cashea
+
+Usa el conector Da+Cuotas para consultar la copia de KLK. Revisa las
+herramientas disponibles en la sesión. No hace falta compartir el Backoffice.
+
+- Para «¿qué facturas se pagaron con Cashea?», usa `klk_facturas_por_pago`.
+  Distingue la fecha del cobro de la fecha de emisión. En una factura mixta
+  informa por separado el total y la parte cobrada por el medio elegido.
+- Para «¿cuál es la diferencia con el proveedor?», usa
+  `klk_conciliacion_cashea`. Compara el importe de Cashea en KLK con la parte
+  financiada de la orden. Revisa cancelaciones, notas de crédito y referencias
+  ambiguas antes de explicar una diferencia.
+- Para cuotas del comprador, distingue el día de pago del día de la compra y
+  revisa el corte de cada fuente. La liquidación a la empresa requiere un
+  comprobante independiente.
+
+Consulta [los ejemplos de conciliación](references/klk-cashea.md) antes de
+cruzar o exportar. Informa la cobertura por período y tienda. Si falta un día
+o una fuente, deja el importe pendiente. Si hay más páginas, usa el cursor
+con los mismos filtros y corte. Para descargar el resultado completo,
+consulta `de-chat-a-reporte`.
+
+## Pasos para SQL
 
 1. Antes de SQL, `listar_metricas`. Si existe una herramienta que responde,
    úsala: incluidas `resultado_por_rubro`, `mayor`, `balance_comprobacion`,
@@ -62,6 +84,6 @@ herramientas predefinidas están verificadas y las tuyas no.
 
 ## Cómo entregas la respuesta
 
-Cifra, fuente, corte, la SQL ejecutada y esta línea: «Cálculo al vuelo; validar
-con el área dueña antes de comunicar». Nunca la presentes como métrica
-verificada.
+Indica la cifra, la fuente, el corte y los límites que devuelve el MCP.
+Si hiciste un cálculo con SQL, incluye la consulta ejecutada e identifica el
+resultado como cálculo al vuelo pendiente de validación por el área dueña.
