@@ -8,6 +8,7 @@
 | El navegador abre el inicio de sesión y al volver no pasa nada | El inicio de sesión murió en el cliente: pestaña vieja, navegador incrustado o cuenta equivocada | Cierra todas las pestañas de inicio de sesión y repite una sola vez |
 | `ERR_CONNECTION_REFUSED` en `127.0.0.1`                        | Se completó el inicio de sesión en una pestaña de un intento anterior                            | Igual que arriba: un solo intento, en la pestaña nueva              |
 | Inicia sesión pero luego da 401                                | La cuenta existe pero no tiene acceso al MCP                                                     | Escribe a TI                                                        |
+| ChatGPT: tras pulsar «Autenticar» sale «No se pudo conectar al servidor MCP dwh-dacuotas» | El servidor llegó al tope de conexiones nuevas (cada reconexión de ChatGPT o Codex registra un cliente) | Escribe a TI: lo resuelven en el servidor, no hace falta cambiar tu clave |
 | Pide el código MFA y no lo tienes                              | MFA obligatorio fuera de la red                                                                  | Escribe a TI para configurarlo                                      |
 
 Que el servidor responda 401 sin sesión es normal: es lo que dispara el inicio
@@ -33,7 +34,8 @@ de sesión del cliente.
 ## Comprobación del servidor
 
 ```bash
-curl -s https://mambu-mirror.aplicacionesdamasco.com/.well-known/oauth-authorization-server
+curl -s https://mcp.aplicacionesdamasco.com/.well-known/oauth-authorization-server
 ```
 
 Debe devolver un JSON con `registration_endpoint`. Si no responde, avisa a TI.
+El alias `mambu-mirror.aplicacionesdamasco.com` responde igual, con su propio host.

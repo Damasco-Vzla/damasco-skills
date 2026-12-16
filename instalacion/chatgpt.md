@@ -2,6 +2,14 @@
 
 El servidor registra el cliente solo: no hay client id ni secreto que copiar.
 
+## ChatGPT del espacio de Damasco (plugin corporativo)
+
+Si tu espacio ya tiene el plugin Da+Cuotas, no crees nada: escribe @Cuotas,
+elige Da+Cuotas y haz una pregunta. ChatGPT pide acceso al servidor
+`dwh-dacuotas` con el botón «Autenticar». Entra con tu correo y la clave del
+MCP y repite la pregunta. Si sale «No se pudo conectar», mira
+[diagnostico.md](diagnostico.md).
+
 ## ChatGPT web (modo desarrollador)
 
 Cuentas Plus, Pro, Business, Enterprise o Edu. En Business sólo un
@@ -10,7 +18,7 @@ administrador puede activar el modo desarrollador.
 1. Ajustes, Seguridad e inicio de sesión, activar Modo desarrollador.
 2. Ir a `chatgpt.com/plugins` y pulsar «+».
 3. «Add custom MCP server»: nombre `Da+Cuotas`, URL
-   `https://mambu-mirror.aplicacionesdamasco.com/mcp`, autenticación OAuth
+   `https://mcp.aplicacionesdamasco.com/mcp`, autenticación OAuth
    sin client id.
 4. Iniciar sesión con tu usuario, aceptar el aviso y crear el plugin.
 5. En un chat, menú «+», Modo desarrollador, marcar `Da+Cuotas`.
@@ -37,7 +45,7 @@ Reinicia la app de escritorio de ChatGPT.
 ## Codex CLI, sólo el servidor
 
 ```bash
-codex mcp add dwh-dacuotas --url https://mambu-mirror.aplicacionesdamasco.com/mcp
+codex mcp add dwh-dacuotas --url https://mcp.aplicacionesdamasco.com/mcp
 codex mcp login dwh-dacuotas
 ```
 
@@ -45,7 +53,7 @@ Equivalente en `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.dwh-dacuotas]
-url = "https://mambu-mirror.aplicacionesdamasco.com/mcp"
+url = "https://mcp.aplicacionesdamasco.com/mcp"
 ```
 
 Las skills sueltas para Codex van en `~/.agents/skills/`; `instalar.sh` las
