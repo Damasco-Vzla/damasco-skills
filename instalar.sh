@@ -11,7 +11,9 @@ set -euo pipefail
 
 REPO="Damasco-Vzla/damasco-skills"
 REF="${DAMASCO_SKILLS_REF:-main}"
-URL_MCP="https://mambu-mirror.aplicacionesdamasco.com/mcp"
+URL_MCP="https://mcp.aplicacionesdamasco.com/mcp"
+# Alias vigente (nombre heredado). Si ya está configurado, se respeta para no forzar un login nuevo.
+URL_MCP_ALIAS="https://mambu-mirror.aplicacionesdamasco.com/mcp"
 NOMBRE="dwh-dacuotas"
 SOLO_MOSTRAR=0
 
@@ -94,9 +96,9 @@ if [ -d "$HOME/.cursor" ] || command -v cursor >/dev/null 2>&1; then
     echo "  [mostrar] añadir $NOMBRE a $CFG (con copia $CFG.bak)"
   elif command -v python3 >/dev/null 2>&1; then
     mkdir -p "$(dirname "$CFG")"
-    python3 - "$CFG" "$NOMBRE" "$URL_MCP" <<'PY'
+    python3 - "$CFG" "$NOMBRE" "$URL_MCP" "$URL_MCP_ALIAS" <<'PY'
 import json, os, shutil, sys
-cfg, nombre, url = sys.argv[1:4]
+cfg, nombre, url, alias = sys.argv[1:5]
 datos = {}
 if os.path.exists(cfg):
     with open(cfg, encoding="utf-8") as f:
@@ -104,7 +106,7 @@ if os.path.exists(cfg):
     if texto:
         datos = json.loads(texto)
 servidores = datos.setdefault("mcpServers", {})
-if servidores.get(nombre, {}).get("url") == url:
+if servidores.get(nombre, {}).get("url") in (url, alias):
     print(f"  {nombre} ya estaba en {cfg}")
     sys.exit(0)
 if os.path.exists(cfg):

@@ -22,7 +22,7 @@ claude plugin update dacuotas@damasco
 Sólo el servidor, sin skills:
 
 ```bash
-claude mcp add --transport http dwh-dacuotas https://mambu-mirror.aplicacionesdamasco.com/mcp -s user
+claude mcp add --transport http dwh-dacuotas https://mcp.aplicacionesdamasco.com/mcp -s user
 ```
 
 No uses las dos formas a la vez: tendrías el mismo servidor dos veces. Si ya
@@ -38,7 +38,7 @@ Hace falta un plan con conectores personalizados.
 Lo añade el propietario de la organización de Claude, una vez para todos:
 
 1. Ajustes de la organización, Conectores, Añadir conector personalizado.
-2. Nombre `Da+Cuotas`, URL `https://mambu-mirror.aplicacionesdamasco.com/mcp`.
+2. Nombre `Da+Cuotas`, URL `https://mcp.aplicacionesdamasco.com/mcp`.
 3. Opciones avanzadas: «Usa tu propio cliente OAuth». Pide a TI el dato para
    claude.ai. El secreto va en blanco.
 

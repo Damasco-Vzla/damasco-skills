@@ -8,7 +8,7 @@ Global, para todos los proyectos: `~/.cursor/mcp.json`.
 {
   "mcpServers": {
     "dwh-dacuotas": {
-      "url": "https://mambu-mirror.aplicacionesdamasco.com/mcp"
+      "url": "https://mcp.aplicacionesdamasco.com/mcp"
     }
   }
 }

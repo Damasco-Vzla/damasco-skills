@@ -8,8 +8,10 @@ ChatGPT, Cursor, Codex y Grok Bot. Sólo lectura.
 
 > Explorar con MCP. Operar con Backoffice. Validar siempre con criterio humano.
 
-Servidor: `https://mambu-mirror.aplicacionesdamasco.com/mcp` (nombre
-`dwh-dacuotas`).
+Servidor: `https://mcp.aplicacionesdamasco.com/mcp` (nombre `dwh-dacuotas`).
+El alias `https://mambu-mirror.aplicacionesdamasco.com/mcp` sigue vigente: si ya
+conectaste con él, no cambies nada. El plugin de ChatGPT y de Claude Code aún
+apunta al alias.
 
 ## Pedir acceso
 
@@ -38,7 +40,7 @@ Por cliente, a mano:
 | Claude Code                        | `claude plugin marketplace add Damasco-Vzla/damasco-skills` y `claude plugin install dacuotas@damasco`                                                | [claude.md](instalacion/claude.md)   |
 | claude.ai (web, escritorio, móvil) | Conector de la organización (pide a TI el dato para claude.ai) y zips de la [Release](https://github.com/Damasco-Vzla/damasco-skills/releases/latest) | [claude.md](instalacion/claude.md)   |
 | ChatGPT web                        | Modo desarrollador, `chatgpt.com/plugins`, servidor MCP con OAuth                                                                                     | [chatgpt.md](instalacion/chatgpt.md) |
-| Codex CLI                          | `codex mcp add dwh-dacuotas --url https://mambu-mirror.aplicacionesdamasco.com/mcp` y `codex mcp login dwh-dacuotas`                                  | [chatgpt.md](instalacion/chatgpt.md) |
+| Codex CLI                          | `codex mcp add dwh-dacuotas --url https://mcp.aplicacionesdamasco.com/mcp` y `codex mcp login dwh-dacuotas`                                  | [chatgpt.md](instalacion/chatgpt.md) |
 | Cursor                             | Servidor en `~/.cursor/mcp.json` y skills en `~/.agents/skills/`                                                                                      | [cursor.md](instalacion/cursor.md)   |
 | Grok                               | Grok Bot de escritorio sin soporte formal; grok.com no                                                                                                | [grok.md](instalacion/grok.md)       |
 
