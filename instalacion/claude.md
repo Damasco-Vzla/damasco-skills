@@ -12,7 +12,9 @@ claude plugin install dacuotas@damasco
 Después, dentro de una sesión de Claude Code: `/mcp`, elegir `dwh-dacuotas` e
 iniciar sesión (usuario, clave y código MFA). Se abre el navegador.
 
-Actualizar a una versión nueva:
+Actualizar a una versión nueva (si ya estás conectado con el alias
+`mambu-mirror`, actualizar a una versión que traiga el host nuevo te pide
+iniciar sesión otra vez en `/mcp`):
 
 ```bash
 claude plugin marketplace update damasco

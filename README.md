@@ -10,8 +10,9 @@ ChatGPT, Cursor, Codex y Grok Bot. Sólo lectura.
 
 Servidor: `https://mcp.aplicacionesdamasco.com/mcp` (nombre `dwh-dacuotas`).
 El alias `https://mambu-mirror.aplicacionesdamasco.com/mcp` sigue vigente: si ya
-conectaste con él, no cambies nada. El plugin de ChatGPT y de Claude Code aún
-apunta al alias.
+conectaste con él, no cambies nada. El plugin `dacuotas` trae el host nuevo para
+las instalaciones nuevas; quien ya lo tiene instalado sigue con el alias hasta
+que se publique una versión nueva y la actualice.
 
 ## Pedir acceso
 

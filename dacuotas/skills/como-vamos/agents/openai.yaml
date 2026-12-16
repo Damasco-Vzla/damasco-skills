@@ -4,4 +4,4 @@ dependencies:
       value: "dwh-dacuotas"
       description: "MCP del DWH de Da+Cuotas, sólo lectura"
       transport: "streamable_http"
-      url: "https://mambu-mirror.aplicacionesdamasco.com/mcp"
+      url: "https://mcp.aplicacionesdamasco.com/mcp"
