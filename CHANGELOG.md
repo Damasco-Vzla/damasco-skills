@@ -3,6 +3,21 @@
 Formato: versión del paquete, fecha, versión de la política de gobernanza del
 MCP que cumple, qué cambió y qué se probó.
 
+## 1.1.2 (2026-12-16)
+
+Gobernanza del MCP v0.4. Sin cambios de herramientas.
+
+- `como-vamos` (1.0.1) distingue el conector sin conectar de la herramienta
+  que falta en el rol. Si `listar_metricas` no está en la sesión, pide
+  autenticar o reconectar `dwh-dacuotas` en
+  `https://mcp.aplicacionesdamasco.com/mcp` y abrir un chat nuevo, en vez de
+  mandar a pedirla a TI.
+- `como-vamos` lleva a `describir_datos` y `consultar_sql` (o a `finanzas-sap`
+  y `analisis-libre`) las preguntas de facturación KLK o SAP de los roles sin
+  métricas de Da+Cuotas, como Contraloría, en lugar de llamar a
+  `analisis_vigente`.
+- Se comprobó con `comprobar.sh`.
+
 ## 1.1.1 (2026-12-16)
 
 Gobernanza del MCP v0.4. Sin cambios de herramientas.
