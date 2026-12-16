@@ -9,6 +9,7 @@
 | `ERR_CONNECTION_REFUSED` en `127.0.0.1`                        | Se completó el inicio de sesión en una pestaña de un intento anterior                            | Igual que arriba: un solo intento, en la pestaña nueva              |
 | Inicia sesión pero luego da 401                                | La cuenta existe pero no tiene acceso al MCP                                                     | Escribe a TI                                                        |
 | ChatGPT: tras pulsar «Autenticar» sale «No se pudo conectar al servidor MCP dwh-dacuotas» | El servidor llegó al tope de conexiones nuevas (cada reconexión de ChatGPT o Codex registra un cliente) | Escribe a TI: lo resuelven en el servidor, no hace falta cambiar tu clave |
+| Codex: en Configuración > Servidores MCP, `dwh-dacuotas` dice «Inicio fallido» | Codex no tiene sesión guardada para esa URL. Pasa al instalar el complemento y al actualizar a la 1.1.2, que cambió la URL: Codex guarda la sesión por URL | Autentica de nuevo: en un chat de Codex pide algo de Da+Cuotas y pulsa «Autenticar», o ejecuta `codex mcp login dwh-dacuotas` (lo hace `instalar.sh`) |
 | Pide el código MFA y no lo tienes                              | MFA obligatorio fuera de la red                                                                  | Escribe a TI para configurarlo                                      |
 
 Que el servidor responda 401 sin sesión es normal: es lo que dispara el inicio
