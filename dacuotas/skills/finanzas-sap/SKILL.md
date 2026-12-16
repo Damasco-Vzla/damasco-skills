@@ -55,6 +55,13 @@ Usa estas herramientas antes que SQL libre. Sólo si ninguna responde, pasa a
   no se compare con el de sistema: si el servidor lo avisa, trasládalo.
 - `sello`: `calculada` es cifra de apoyo; `certificada` sólo si el servidor lo
   dice. Nunca presentes una cifra como oficial.
+- Estado de pago de facturas de venta (importe pagado, abierta o cerrada):
+  puede ir hasta un día por detrás de SAP. Los cobros del día entran en la
+  actualización de la mañana siguiente. Tampoco se reflejan hasta la copia
+  completa siguiente la anulación de un cobro ni un cobro o conciliación
+  registrado con más de 3 días de atraso. Para cierre, conciliación o cobranza
+  del mismo día, dilo junto a la cifra y pide verificar en SAP. Importes y
+  fechas de la factura no tienen este retraso.
 
 ## Cómo entregas la respuesta
 
