@@ -3,6 +3,15 @@
 Formato: versión del paquete, fecha, versión de la política de gobernanza del
 MCP que cumple, qué cambió y qué se probó.
 
+## 1.1.1 (2026-12-16)
+
+Gobernanza del MCP v0.4. Sin cambios de herramientas.
+
+- `finanzas-sap` avisa de que el estado de pago de facturas y los saldos de
+  cuentas por cobrar o pagar reflejan SAP a la hora del corte de la copia, y
+  pide verificar en SAP para cierre, conciliación o cobranza del mismo día.
+- Se comprobó con `comprobar.sh`.
+
 ## 1.1.0 (2026-12-15)
 
 Gobernanza del MCP v0.4. Las funciones disponibles dependen del rol y del
