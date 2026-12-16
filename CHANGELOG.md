@@ -3,6 +3,17 @@
 Formato: versión del paquete, fecha, versión de la política de gobernanza del
 MCP que cumple, qué cambió y qué se probó.
 
+## Sin publicar
+
+- `instalar.sh` autentica `dwh-dacuotas` en Codex cuando `codex mcp list`
+  dice «Not logged in» (complemento recién instalado o actualizado a la
+  1.1.2, que cambió la URL y Codex guarda la sesión por URL) y avisa si el
+  servidor apunta a otra URL. Antes solo lo añadía y dejaba el login a mano.
+- `instalacion/diagnostico.md`: fila para «Inicio fallido» en Codex.
+- Probado: `codex mcp list` con el complemento 1.1.2 recién instalado
+  (codex-cli 0.178.0) da «Not logged in»; ramas del instalador con un
+  `codex` simulado (autenticado, otra URL, sin servidor).
+
 ## 1.1.2 (2026-12-16)
 
 Gobernanza del MCP v0.4. Sin cambios de herramientas.

@@ -129,13 +129,29 @@ fi
 echo
 echo "== Codex =="
 if command -v codex >/dev/null 2>&1; then
-  if codex mcp list 2>/dev/null | grep -q "$NOMBRE"; then
-    echo "  $NOMBRE ya estaba en Codex"
-  else
+  # `codex mcp list` incluye también el servidor que declara el complemento.
+  # Codex guarda el token por URL: si la URL cambió (versión 1.1.2 del
+  # complemento) o nunca se autenticó, la columna Auth dice «Not logged in» y
+  # el servidor no arranca («Inicio fallido»). En ese caso se autentica aquí.
+  fila="$(codex mcp list 2>/dev/null | awk -v n="$NOMBRE" '$1 == n' | head -1)"
+  if [ -z "$fila" ]; then
     hacer codex mcp add "$NOMBRE" --url "$URL_MCP" \
       || echo "  no se pudo añadir en Codex; hazlo a mano (instalacion/chatgpt.md)"
+    fila="Not logged in"
+  else
+    echo "  $NOMBRE ya estaba en Codex"
+    case "$fila" in
+      *"$URL_MCP"*|*"$URL_MCP_ALIAS"*) ;;
+      *) echo "  aviso: $NOMBRE apunta a otra URL; la correcta es $URL_MCP" ;;
+    esac
   fi
-  echo "  Codex abre el inicio de sesión al añadirlo; si no, codex mcp login $NOMBRE"
+  case "$fila" in
+    *"Not logged in"*)
+      echo "  autenticando $NOMBRE: se abre el navegador; entra con tu correo de Damasco"
+      hacer codex mcp login "$NOMBRE" \
+        || echo "  no se pudo autenticar; repite: codex mcp login $NOMBRE" ;;
+    *) echo "  $NOMBRE ya está autenticado" ;;
+  esac
 else
   echo "  no hay 'codex' en el PATH; se omite"
 fi
