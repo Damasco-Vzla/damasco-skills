@@ -3,8 +3,15 @@
 Formato: versión del paquete, fecha, versión de la política de gobernanza del
 MCP que cumple, qué cambió y qué se probó.
 
-## Sin publicar
+## 1.1.3 (2026-12-18)
 
+- Las cinco guías buscan las herramientas disponibles antes de informar de su
+  ausencia. Distinguen el aviso de acceso de la aplicación de un mensaje
+  generado por el asistente.
+- `como-vamos` reconoce un catálogo que solo devuelve limitaciones. Se aclara
+  cómo consultar las vistas de conciliación disponibles con el rol actual.
+- Se mantienen la dirección del MCP, las herramientas y los permisos.
+- Se validaron manifiestos, metadatos de las cinco guías y sus dependencias.
 - `instalar.sh` autentica `dwh-dacuotas` en Codex cuando `codex mcp list`
   dice «Not logged in» (complemento recién instalado o actualizado a la
   1.1.2, que cambió la URL y Codex guarda la sesión por URL) y avisa si el

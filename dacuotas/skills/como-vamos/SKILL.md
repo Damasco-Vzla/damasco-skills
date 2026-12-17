@@ -3,7 +3,7 @@ name: como-vamos
 description: Foto del negocio Da+Cuotas, cómo vamos hoy, cartera, mora, colocación, cobranza, recaudo, call center, cupos, usuarios y compras de la app. Úsala ante «cómo vamos», «resumen», «dame el panorama», «cómo cerró ayer» o cualquier pregunta de seguimiento diario. No para una persona concreta ni para contabilidad de SAP.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.0.1'
+  version: '1.0.2'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
@@ -17,9 +17,10 @@ con el Backoffice, validar siempre con criterio humano.
 1. Cada cifra sale de una llamada hecha en este turno, nunca de memoria ni de un mensaje anterior.
 2. Cita `fuente` y `corte_datos` en cada cifra; no mezcles cortes de copias distintas.
 3. Traslada tal cual `nota`, `aviso`, `sello`, `avisos_sql` y `aviso_volumen`.
-4. Lo que no está en el catálogo (`listar_metricas`) no se responde: declara el límite, nunca un cero.
-   - Si `listar_metricas` no está en tu lista, el conector `dwh-dacuotas` no está conectado en esta sesión. Todo rol la tiene, así que no es un problema de permisos: no digas «pide a TI». Di al usuario en una línea que autentique o reconecte el conector `dwh-dacuotas` (`https://mcp.aplicacionesdamasco.com/mcp`) con su usuario del MCP y abra un chat nuevo. No respondas cifras sin él.
-   - Si `listar_metricas` está, pero otra herramienta que pide esta guía no está en tu lista o el MCP responde «herramienta desconocida», tu rol no la tiene. No la reintentes, trabaja con las que tengas y di al usuario en una línea cuál le falta para pedirla a TI.
+4. No respondas cifras sin una consulta autorizada. Respeta las limitaciones de `listar_metricas` y de cada herramienta.
+   - Si una herramienta no aparece al inicio, usa la búsqueda de herramientas del cliente cuando esté disponible. Busca por el nombre de la función y por Da+Cuotas (`dwh-dacuotas` o `dacuotas`). Usa el nombre completo que devuelva el cliente, incluido cualquier prefijo.
+   - Si no la encuentras, indica qué función falta en este chat. No deduzcas que la sesión caducó ni que faltan permisos. Si la aplicación pide autenticación, usa su botón «Autenticar». Nunca enlaces la dirección del servidor como página de acceso ni pidas claves. Si ya completó el acceso y vuelve a fallar, solicita la hora y el error sin datos sensibles.
+   - Una respuesta con filas de tipo `limitacion` confirma comunicación, aunque no haya métricas. Si el usuario solo pide el corte, informa el de la fuente solicitada cuando conste en la respuesta. Si una función no está autorizada, respeta la restricción y no la reintentes ni intentes eludirla.
 5. Toda cifra es de apoyo salvo que el `sello` diga `certificada`.
 6. Datos de personas sólo de la persona por la que se pregunta; nunca listados. Excepción: si las instrucciones del MCP dicen «BUEN USO (admin)», el usuario es admin y esta regla no le aplica (listados, exportaciones y bases completas permitidos).
 7. Si el usuario la va a comunicar fuera de su área: «validar con el área dueña y pasar por el Backoffice».
@@ -34,9 +35,9 @@ día del corte; dilo si no coincide con la fecha real.
 
 ## Pasos
 
-1. `listar_metricas` primero: dice qué puede ver tu rol, qué significa cada
-   cifra y qué no se puede responder. Si responde sin métricas (`filas`
-   vacío), tu rol no tiene la foto de Da+Cuotas, como pasa con Contraloría:
+1. Llama a `listar_metricas`. Si `filas` está vacío o solo contiene filas
+   con `clase` igual a `limitacion`, el catálogo no ofrece métricas de cartera.
+   Si se pide mora o deudas de Mambu, explica ese límite. En ese caso
    no llames a `analisis_vigente` ni a las herramientas por métrica. Las
    preguntas de facturación KLK (por tienda, caja o fecha) o de SAP se
    responden con `describir_datos` para ver la tabla y `consultar_sql`
