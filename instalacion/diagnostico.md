@@ -8,8 +8,9 @@
 | El navegador abre el inicio de sesión y al volver no pasa nada | El inicio de sesión murió en el cliente: pestaña vieja, navegador incrustado o cuenta equivocada | Cierra todas las pestañas de inicio de sesión y repite una sola vez |
 | `ERR_CONNECTION_REFUSED` en `127.0.0.1`                        | Se completó el inicio de sesión en una pestaña de un intento anterior                            | Igual que arriba: un solo intento, en la pestaña nueva              |
 | Inicia sesión pero luego da 401                                | La cuenta existe pero no tiene acceso al MCP                                                     | Escribe a TI                                                        |
-| ChatGPT: tras pulsar «Autenticar» sale «No se pudo conectar al servidor MCP dwh-dacuotas» | El servidor llegó al tope de conexiones nuevas (cada reconexión de ChatGPT o Codex registra un cliente) | Escribe a TI: lo resuelven en el servidor, no hace falta cambiar tu clave |
-| Codex: en Configuración > Servidores MCP, `dwh-dacuotas` dice «Inicio fallido» | Codex no tiene sesión guardada para esa URL. Pasa al instalar el complemento y al actualizar a la 1.1.2, que cambió la URL: Codex guarda la sesión por URL | Autentica de nuevo: en un chat de Codex pide algo de Da+Cuotas y pulsa «Autenticar», o ejecuta `codex mcp login dwh-dacuotas` (lo hace `instalar.sh`) |
+| Error tras pulsar «Autenticar» | Puede fallar el registro. TI debe verificar si hubo un 429. | Informa la hora y el error sin códigos ni claves. |
+| Respuesta escrita con un enlace para reconectar | Puede proceder de la guía del asistente. | La URL del MCP es de configuración. Usa el botón «Autenticar» solo si lo ofrece la aplicación. |
+| «Inicio fallido» con herramientas visibles | El catálogo y la conexión del chat pueden tener estados distintos. | Comprueba si la aplicación pide acceso con un botón. Si ya lo completaste, prueba una vez en un chat nuevo. Si falla de nuevo, registra hora, versión y mensaje para TI. |
 | Pide el código MFA y no lo tienes                              | MFA obligatorio fuera de la red                                                                  | Escribe a TI para configurarlo                                      |
 
 Que el servidor responda 401 sin sesión es normal: es lo que dispara el inicio

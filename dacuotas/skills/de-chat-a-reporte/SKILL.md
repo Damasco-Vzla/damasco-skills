@@ -3,7 +3,7 @@ name: de-chat-a-reporte
 description: Exporta a Excel o CSV las facturas KLK y la conciliación de Cashea con las herramientas del rol. Se usa para descargar un listado completo o convertir una consulta recurrente de Da+Cuotas en un pedido de reporte del Backoffice o envío programado con un ticket de Linear.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.1.0'
+  version: '1.1.1'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
@@ -23,7 +23,10 @@ quiere que se repita solo, ofrece el ticket de reporte, sin bloquear la consulta
 1. Cada cifra sale de una llamada hecha en este turno, nunca de memoria ni de un mensaje anterior.
 2. Cita `fuente` y `corte_datos` en cada cifra; no mezcles cortes de copias distintas.
 3. Traslada tal cual `nota`, `aviso`, `sello`, `avisos_sql` y `aviso_volumen`.
-4. Lo que no está en el catálogo (`listar_metricas`) no se responde: declara el límite, nunca un cero. Si una herramienta que pide esta guía no está en tu lista o el MCP responde «herramienta desconocida», tu rol no la tiene: no la reintentes, trabaja con las que tengas y di al usuario en una línea cuál le falta para pedirla a TI.
+4. No respondas cifras sin una consulta autorizada. Respeta las limitaciones de `listar_metricas` y de cada herramienta.
+   - Si una herramienta no aparece al inicio, usa la búsqueda de herramientas del cliente cuando esté disponible. Busca por el nombre de la función y por Da+Cuotas (`dwh-dacuotas` o `dacuotas`). Usa el nombre completo que devuelva el cliente, incluido cualquier prefijo.
+   - Si no la encuentras, indica qué función falta en este chat. No deduzcas que la sesión caducó ni que faltan permisos. Si la aplicación pide autenticación, usa su botón «Autenticar». Nunca enlaces la dirección del servidor como página de acceso ni pidas claves. Si ya completó el acceso y vuelve a fallar, solicita la hora y el error sin datos sensibles.
+   - Una respuesta con filas de tipo `limitacion` confirma comunicación, aunque no haya métricas. Si el usuario solo pide el corte, informa el de la fuente solicitada cuando conste en la respuesta. Si una función no está autorizada, respeta la restricción y no la reintentes ni intentes eludirla.
 5. Toda cifra es de apoyo salvo que el `sello` diga `certificada`.
 6. Datos de personas sólo de la persona por la que se pregunta; nunca listados. Excepción: si las instrucciones del MCP dicen «BUEN USO (admin)», el usuario es admin y esta regla no le aplica (listados, exportaciones y bases completas permitidos).
 7. Si el usuario la va a comunicar fuera de su área: «validar con el área dueña y pasar por el Backoffice».
