@@ -3,7 +3,7 @@ name: como-vamos
 description: Foto del negocio Da+Cuotas, cómo vamos hoy, cartera, mora, colocación, cobranza, recaudo, call center, cupos, usuarios y compras de la app. Úsala ante «cómo vamos», «resumen», «dame el panorama», «cómo cerró ayer» o cualquier pregunta de seguimiento diario. No para una persona concreta ni para contabilidad de SAP.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.0.2'
+  version: '1.0.3'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
@@ -19,42 +19,81 @@ con el Backoffice, validar siempre con criterio humano.
 3. Traslada tal cual `nota`, `aviso`, `sello`, `avisos_sql` y `aviso_volumen`.
 4. No respondas cifras sin una consulta autorizada. Respeta las limitaciones de `listar_metricas` y de cada herramienta.
    - Si una herramienta no aparece al inicio, usa la búsqueda de herramientas del cliente cuando esté disponible. Busca por el nombre de la función y por Da+Cuotas (`dwh-dacuotas` o `dacuotas`). Usa el nombre completo que devuelva el cliente, incluido cualquier prefijo.
-   - Si no la encuentras, indica qué función falta en este chat. No deduzcas que la sesión caducó ni que faltan permisos. Si la aplicación pide autenticación, usa su botón «Autenticar». Nunca enlaces la dirección del servidor como página de acceso ni pidas claves. Si ya completó el acceso y vuelve a fallar, solicita la hora y el error sin datos sensibles.
+   - Si no la encuentras, indica qué función falta en este chat. No deduzcas que la sesión caducó ni que faltan permisos. Si la aplicación pide autenticación, usa su botón «Autenticar». Nunca enlaces la dirección del servidor como página de acceso ni pidas claves. Si el chat de Windows vuelve a pedir acceso después de autenticar, sugiere elegir Codex en el menú de ChatGPT, abrir un chat nuevo en el mismo espacio y seleccionar Da+Cuotas. Si el problema continúa, solicita la hora y el error sin datos sensibles.
    - Una respuesta con filas de tipo `limitacion` confirma comunicación, aunque no haya métricas. Si el usuario solo pide el corte, informa el de la fuente solicitada cuando conste en la respuesta. Si una función no está autorizada, respeta la restricción y no la reintentes ni intentes eludirla.
 5. Toda cifra es de apoyo salvo que el `sello` diga `certificada`.
 6. Datos de personas sólo de la persona por la que se pregunta; nunca listados. Excepción: si las instrucciones del MCP dicen «BUEN USO (admin)», el usuario es admin y esta regla no le aplica (listados, exportaciones y bases completas permitidos).
 7. Si el usuario la va a comunicar fuera de su área: «validar con el área dueña y pasar por el Backoffice».
 8. Si la misma pregunta se repite o piden «todos los días», usa la skill `de-chat-a-reporte`.
 
-## Antes de llamar
+## Cómo elegir la consulta
 
-Si el usuario no fijó objetivo, perímetro (canal, tienda), período y moneda,
-pregúntalo en una sola línea. Traduce «ayer», «esta semana», «el mes pasado» a
-fechas AAAA-MM-DD en hora de Venezuela (UTC-4). «Hoy» para estos datos es el
-día del corte; dilo si no coincide con la fecha real.
+Interpreta las fechas en hora de Venezuela (UTC-4). Si falta el objetivo, el
+perímetro, la fecha o la moneda y eso cambia la respuesta, pide el dato en
+una sola línea. Para «cómo vamos hoy» usa el último corte disponible, indica
+la fecha y aclara si la cobertura del día es parcial.
 
-## Pasos
+1. Llama a `listar_metricas` y revisa las herramientas autorizadas de la sesión.
+   Si `filas` está vacío o solo contiene filas de `clase` igual a `limitacion`,
+   busca también `contraloria_finanzas`. Esta herramienta ofrece agregados
+   de Mambu que pueden faltar en la lista de métricas.
+2. Si tienes `contraloria_finanzas` y te piden el panorama de Contraloría,
+   «cómo vamos hoy», cartera, mora, colocación o cobranza, sigue la sección
+   de agregados.
+   Responde con lo que cubra esa herramienta sin pedir acceso a
+   `analisis_vigente`. Si otra guía sugiere ese análisis, comprueba primero
+   qué herramientas están autorizadas en esta sesión.
+3. Para el panorama general con `analisis_vigente` disponible y métricas
+   autorizadas, sigue la sección de análisis general.
+4. Si ninguna herramienta autorizada cubre un indicador, explica qué falta.
+   Una ausencia de datos nunca equivale a cero. Para facturación KLK y cruces
+   consulta `analisis-libre`. Para contabilidad de SAP consulta `finanzas-sap`.
+   Cuando uses `consultar_sql`, revisa las tablas autorizadas con
+   `describir_datos` y filtra por fecha.
 
-1. Llama a `listar_metricas`. Si `filas` está vacío o solo contiene filas
-   con `clase` igual a `limitacion`, el catálogo no ofrece métricas de cartera.
-   Si se pide mora o deudas de Mambu, explica ese límite. En ese caso
-   no llames a `analisis_vigente` ni a las herramientas por métrica. Las
-   preguntas de facturación KLK (por tienda, caja o fecha) o de SAP se
-   responden con `describir_datos` para ver la tabla y `consultar_sql`
-   filtrando siempre por fecha. Para finanzas de SAP usa la skill
-   `finanzas-sap`, y para cruces la skill `analisis-libre`.
-2. Seguimiento diario: `analisis_vigente` con `analisis: "cartera_diaria"`. Ya
-   trae resumen, mora por tramo, cobranza, colocación, recaudo, call center,
-   cupos y serie de mora del corte vigente sin volver a escanear. No repitas
-   `cartera`, `mora` o `cobranza` por separado para lo mismo.
-3. «Qué se movió desde ayer» o desde una respuesta anterior: `cambios_desde`.
-   Para las filas completas de una sección: `detalle_analisis`.
-4. Sólo si el usuario pide un corte o desglose que el análisis no trae, usa la
-   herramienta por métrica: `resumen`, `cartera`, `mora`, `cobranza`,
-   `recaudo`, `colocacion`, `comisiones`, `ingresos`, `serie`, `embudo`,
-   `clientes`, `resumen_app`, `usuarios_app`, `registros_app`, `cupos_app`,
-   `compras_app`, `productos_comprados_app`, `gestion_callcenter`.
-5. Para comparar dos períodos, dos llamadas y compara tú.
+### Agregados de Contraloría
+
+Usa `contraloria_finanzas` con un `conjunto` por llamada. Para un panorama
+diario, consulta los tres primeros conjuntos por separado. Para una pregunta
+concreta, pide solo los necesarios.
+
+| Conjunto | Qué devuelve |
+| --- | --- |
+| `mambu_cartera_diaria` | Cartera y mora por fecha. Usa `cartera_prestamos`, `cartera_saldo`, `mora_prestamos` y `mora_saldo`. |
+| `mambu_colocacion_diaria` | `desembolsos` y `monto` por fecha y `nivel_cliente`. |
+| `mambu_cobranza_diaria` | `pagos` y `monto` por fecha y `nivel_cliente`. |
+| `mambu_cartera_mora_resumen` | Solo para desglose de mora al corte, sin fechas. Cita `corte_origen`. |
+
+- Para las tres series diarias usa `desde` y `hasta` en AAAA-MM-DD, iguales
+  para un solo día. El máximo es de 400 días por consulta. Si falta la fecha
+  pedida, indícalo. El resumen por tramo solo describe su propio corte.
+- Si `truncado` es verdadero, sigue con `cursor` y los mismos filtros.
+  Si el corte cambia o falta una página, evita dar un total incompleto.
+- Para un día, suma los movimientos y sus montos por nivel dentro de cada
+  conjunto. Mantén separadas las monedas y distingue pagos de desembolsos.
+  No sumes saldos entre días ni cuentes préstamos como clientes únicos.
+  Para deudas pendientes distingue préstamos con saldo de préstamos en mora.
+  Si piden cuotas vencidas o personas únicas, indica el límite del agregado.
+- Usa el `corte_datos` devuelto por cada consulta. Son agregados de carga
+  diaria, sin detalle individual y sin exportación. Si solo piden el corte,
+  devuelve el de la fuente solicitada.
+
+### Análisis general
+
+Usa solo las funciones disponibles para el rol.
+
+1. Pide `analisis_vigente` con `analisis` igual a `cartera_diaria`. Incluye
+   resumen, mora por tramo, cobranza, colocación, recaudo, call center,
+   cupos y serie de mora. Evita repetir consultas ya cubiertas.
+2. Para cambios desde ayer o desde una respuesta anterior, usa
+   `cambios_desde`. Para las filas de una sección, usa `detalle_analisis`.
+3. Si hace falta un desglose adicional, elige la función correspondiente
+   entre las autorizadas por el catálogo. Según la consulta pueden ser
+   `resumen`, `cartera`, `mora`, `cobranza`, `recaudo`, `colocacion`,
+   `comisiones`, `ingresos`, `serie`, `embudo`, `clientes`, `resumen_app`,
+   `usuarios_app`, `registros_app`, `cupos_app`, `compras_app`,
+   `productos_comprados_app` o `gestion_callcenter`.
+4. Para comparar períodos, consulta cada período por separado.
 
 ## Qué no se cruza
 

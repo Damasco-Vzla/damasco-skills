@@ -3,6 +3,15 @@
 Formato: versión del paquete, fecha, versión de la política de gobernanza del
 MCP que cumple, qué cambió y qué se probó.
 
+## 1.1.4 (2026-12-18)
+
+- `como-vamos` 1.0.3 dirige las consultas de Contraloría a los agregados
+  autorizados de cartera, mora, colocación y cobranza. Distingue la fecha
+  diaria del corte del resumen de mora.
+- La guía de diagnóstico incluye una prueba desde la vista Codex en
+  ChatGPT para Windows cuando el chat vuelve a pedir autenticación.
+- Se mantienen la conexión, los permisos y las herramientas del MCP.
+
 ## 1.1.3 (2026-12-18)
 
 - Las cinco guías buscan las herramientas disponibles antes de informar de su
