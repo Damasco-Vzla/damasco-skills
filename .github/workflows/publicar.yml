@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.release.tag_name }}
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
@@ -33,3 +34,16 @@ jobs:
         run: |
           bash empaquetar.sh
           gh release upload "${{ github.event.release.tag_name }}" dist/*.zip --clobber
+      # Tras publicar: se bajan los zips tal como los verá un usuario y se
+      # comparan byte a byte con el tag; el manifiesto de huellas se adjunta a
+      # la Release para que el servicio que incrusta las guías lo contraste.
+      - name: Huellas y manifiesto de lo publicado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          publicados="$(mktemp -d)"
+          gh release download "$TAG" -p '*.zip' -D "$publicados"
+          python3 huellas.py "$TAG" --zips "$publicados" > "$RUNNER_TEMP/huellas.json"
+          gh release upload "$TAG" "$RUNNER_TEMP/huellas.json" --clobber
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["tag"], d["commit"], d["sha256_manifiesto"], d["zips_comprobados"], "zips")' "$RUNNER_TEMP/huellas.json" >> "$GITHUB_STEP_SUMMARY"
