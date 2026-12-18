@@ -27,3 +27,5 @@ jobs:
           claude plugin validate ./dacuotas
       - name: Zips
         run: bash empaquetar.sh
+      - name: Huellas (sintaxis)
+        run: python3 -m py_compile huellas.py

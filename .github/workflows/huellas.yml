@@ -1,0 +1,31 @@
+name: huellas
+
+# Cada tag v* (también los de prueba, vX.Y.Z-rc, que no crean Release ni
+# llegan a los usuarios): manifiestos con la versión del tag, huellas de las
+# skills y zips que coinciden con el commit. El manifiesto queda como artefacto.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  huellas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Zips del tag
+        env:
+          PALABRAS_PROHIBIDAS: ${{ secrets.PALABRAS_PROHIBIDAS }}
+        run: bash empaquetar.sh
+      - name: Huellas y manifiesto
+        run: |
+          python3 huellas.py "$GITHUB_REF_NAME" --zips dist > "$RUNNER_TEMP/huellas.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["tag"], d["commit"], d["sha256_manifiesto"], d["zips_comprobados"], "zips")' "$RUNNER_TEMP/huellas.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: huellas-${{ github.ref_name }}
+          path: ${{ runner.temp }}/huellas.json
