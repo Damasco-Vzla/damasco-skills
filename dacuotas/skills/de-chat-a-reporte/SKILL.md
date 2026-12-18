@@ -3,7 +3,7 @@ name: de-chat-a-reporte
 description: Exporta a Excel o CSV las facturas KLK y la conciliación de Cashea con las herramientas del rol. Se usa para descargar un listado completo o convertir una consulta recurrente de Da+Cuotas en un pedido de reporte del Backoffice o envío programado con un ticket de Linear.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.1.1'
+  version: '1.1.2'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
@@ -71,6 +71,20 @@ indica cuál falta y ofrece el resumen permitido. No solicites credenciales.
 5. Indica al solicitante cómo encontrar el fichero en su carpeta privada de
    S3 con el perfil autorizado. Usa los datos y la vigencia de la respuesta.
    Evita publicar enlaces de acceso, reenviar el archivo o programar envíos.
+
+## Comprobación antes de entregar
+
+Registra período, fuente, corte, unidad de cada fila y filtros. Separa filas
+de detalle, claves únicas, duplicados y totales por moneda. Comprueba los
+controles del archivo contra el resumen del mismo corte. Si faltan páginas
+o cambió el corte, declara el alcance pendiente. Para una entrega recurrente,
+reutiliza una vista autorizada si ya resuelve la misma pregunta.
+
+Ejemplo ficticio. Un archivo incluye dos partidas de una factura y otra
+partida de una segunda factura, más una fila TOTAL. El control debe indicar
+tres partidas y dos facturas. Para verificar el importe se suman solo las
+partidas de la misma moneda. Una diferencia de conteos requiere revisar las
+claves y el criterio de inclusión.
 
 ## Decisión simple
 

@@ -3,7 +3,7 @@ name: como-vamos
 description: Foto del negocio Da+Cuotas, cómo vamos hoy, cartera, mora, colocación, cobranza, recaudo, call center, cupos, usuarios y compras de la app. Úsala ante «cómo vamos», «resumen», «dame el panorama», «cómo cerró ayer» o cualquier pregunta de seguimiento diario. No para una persona concreta ni para contabilidad de SAP.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.0.3'
+  version: '1.0.4'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
@@ -78,6 +78,18 @@ concreta, pide solo los necesarios.
   diaria, sin detalle individual y sin exportación. Si solo piden el corte,
   devuelve el de la fuente solicitada.
 
+Ejemplo ficticio de una consulta de colocación para un solo día con
+`contraloria_finanzas`, si está disponible.
+
+```json
+{"conjunto":"mambu_colocacion_diaria","desde":"2025-03-04","hasta":"2025-03-04"}
+```
+
+Si se pide el cambio del saldo entre dos fechas, resta el saldo inicial al
+final. Para una tasa de mora conjunta usa saldo en mora dividido entre saldo
+de cartera del mismo corte y perímetro. Si el denominador es cero o falta,
+informa que la tasa no se puede calcular. Evita promediar porcentajes.
+
 ### Análisis general
 
 Usa solo las funciones disponibles para el rol.
@@ -115,6 +127,11 @@ Si el cruce que piden no existe en el catálogo, dilo en vez de aproximarlo.
 - La mora es saldo de capital pendiente de los créditos atrasados, no cuota vencida.
 - Sin tablas de más de diez filas; si hay más, resume y ofrece el detalle.
 - Si `filas_recortadas` viene en la respuesta, di que no vino entera y pide un agregado.
-- Un 504 es una consulta demasiado grande: acota el período o agrupa menos fino.
+- Si el servidor dice «sigue» y entrega `consulta_id`, usa
+  `recoger_resultado` con ese identificador tras 30 a 60 segundos si está
+  disponible. Si dice «sigue» sin identificador y pide volver a consultar,
+  como puede ocurrir en Contraloría y Tesorería, espera de 30 a 60 segundos
+  y repite la llamada con los mismos argumentos. Si terminó por tiempo,
+  reduce el intervalo o el detalle. Una consulta pendiente no indica falta de actividad.
 - Si la misma foto se pide a diario, remite a `de-chat-a-reporte`: eso es un
   reporte del Backoffice o un envío programado, no un chat.

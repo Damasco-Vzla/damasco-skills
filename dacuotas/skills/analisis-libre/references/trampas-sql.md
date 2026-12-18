@@ -20,7 +20,10 @@ parte de la cartera casó.
 
 ## Zona horaria
 
-Las marcas de tiempo vienen en UTC. Para «el día» en Venezuela:
+Comprueba el tipo antes de calcular el día de negocio. Una fecha `DATE`
+ya expresa un día. Consérvala como fecha. Para un instante con zona,
+convierte a la zona de negocio antes de extraer el día. Usa esta expresión
+solo si el campo es texto ISO 8601 con zona horaria.
 
 ```sql
 DATE(at_timezone(from_iso8601_timestamp(creado_en), 'America/Caracas'))
@@ -37,14 +40,26 @@ corte, hazlo como indica.
 
 ## Texto que parece número
 
-Muchas columnas de copias crudas son texto. Usa `TRY_CAST` y compara con
-`NULL`: un `CAST` falla y un campo vacío no es un cero. Las pocas columnas
-enteras se comparan sin comillas; con comillas dan `TYPE_MISMATCH`.
+Si un importe viene como texto, comprueba los separadores y cuenta los
+valores que `TRY_CAST` deja en `NULL` antes de sumar. Informa los fallos de
+conversión y conserva los ceros reales. Compara números con números y
+valores lógicos con valores lógicos. Mantén como texto las claves de negocio
+que puedan tener ceros iniciales.
 
-## 504
+## Consulta pendiente o cortada
 
-La consulta tardó demasiado o escaneó demasiado. Acota el período, agrupa menos
-fino o parte el cálculo en dos. No reintentes la misma consulta.
+- Con «sigue» y `consulta_id`, usa `recoger_resultado` si la sesión ofrece
+  esa herramienta. Pasa únicamente el identificador original después de
+  30 a 60 segundos. Cada recogida cuenta como otra llamada. Mantén privado
+  el identificador. Si la consulta sigue pendiente tras dos recogidas,
+  indica que falta el resultado y revisa cómo acotar el trabajo.
+- Si el servidor dice «sigue» sin dar un identificador y pide volver a
+  consultar, respeta la espera indicada y repite los mismos argumentos.
+- Si la consulta terminó por exceso de tiempo, limita fechas y columnas o
+  agrega antes de cruzar. Si faltan permisos, respeta la denegación.
+- Un `cursor` pide la página siguiente de un resultado. Conserva los filtros
+  y el corte, detente si se repite el cursor y nunca sumes páginas de cortes
+  diferentes.
 
 ## Mezcla de sociedades
 

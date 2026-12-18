@@ -3,7 +3,7 @@ name: finanzas-sap
 description: Contabilidad de SAP de Damasco, libro mayor, balance de comprobación, resultado del mes por rubro, cuentas por cobrar y por pagar, trazar una factura o un pago. Úsala ante «mayor», «balance», «cuánto vendimos o gastamos en el mes contable», «CxC», «CxP», «traza este documento». Una sociedad por consulta.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.0.1'
+  version: '1.0.2'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
@@ -45,8 +45,34 @@ Contabilidad.
 | Trazar facturas, notas de crédito, compras, cobros o pagos       | `trazar_documento` con varios `docentries` del mismo tipo juntos, nunca una llamada por documento |
 | Qué historia contable hay cargada                                | `cobertura_datos`                                                                                 |
 
-Usa estas herramientas antes que SQL libre. Sólo si ninguna responde, pasa a
-`analisis-libre`.
+Para contabilidad mensual por cuenta, plan de cuentas, períodos o salidas
+de mercancías, revisa también los conjuntos disponibles en
+`contraloria_finanzas`. Comprueba qué valores de `sociedad` admite cada
+herramienta. Para un agregado mensual aclara si el período está cerrado
+y señala un mes parcial. Usa `analisis-libre` cuando haga falta un cálculo
+distinto sobre fuentes permitidas. Respeta las denegaciones.
+
+## Trazabilidad de un documento
+
+Antes de cruzar, distingue la clave interna del documento de su número
+visible. Conserva sociedad, tipo y clave interna en cada paso. Para un lote
+del mismo tipo y sociedad usa `trazar_documento` con `docentries` en grupos
+de hasta 25. Si se recortan las líneas, reduce el grupo y comprueba la cobertura. Para una sola clave usa `docentry`. Evita enviar ambos campos.
+
+Ejemplo ficticio de dos facturas de una misma sociedad.
+
+```json
+{"sociedad":"sap","objtype":13,"docentries":[101,202]}
+```
+
+- Si una factura tiene varias líneas, sumar su cabecera después de unirlas
+  multiplica el total. Agrega líneas y aplicaciones por documento antes
+  de cruzarlas y verifica el total original una sola vez.
+- Separa emisión, asiento, cobro o anticipo y aplicación. Informa la parte
+  aplicada y el saldo pendiente cuando la fuente los acredite. Un asiento
+  de venta por sí solo no confirma la cancelación de la deuda.
+- Si piden existencias, distingue el saldo a una fecha de las entradas y
+  salidas del período. No sumes fotografías sucesivas del inventario.
 
 ## Reglas contables
 

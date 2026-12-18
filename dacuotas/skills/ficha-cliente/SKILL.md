@@ -3,7 +3,7 @@ name: ficha-cliente
 description: Ficha de un cliente de Da+Cuotas a partir de su cédula o nombre, identidad y nivel en la app, cupo, KYC, scoring, línea y crédito en Mambu, compras y gestiones de cobranza. Úsala cuando pregunten por una persona concreta. Sólo roles con datos de personas; una persona por consulta.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.0.1'
+  version: '1.0.2'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
@@ -27,25 +27,31 @@ Una persona por consulta. Estas consultas quedan registradas con quién las pidi
 
 ## Pasos
 
-1. `listar_metricas`: comprueba que tu rol tiene `cliente_app`, `buscar_cliente`
-   y `detalle_cliente`. Si no las tiene, dilo y para: lo que el rol no ve, no
-   existe para ti. No intentes rodearlo con SQL.
+1. Revisa `listar_metricas` y las herramientas autorizadas para esta sesión.
+   Para una pregunta puntual, pide solo los datos necesarios. Si preguntan
+   por el cupo aprobado, usa el dato de `cliente_app`. Para la deuda de
+   un préstamo, verifica su vínculo con la persona antes de pedir el detalle.
+   Si falta la función necesaria, indica el límite. No intentes eludirlo con SQL.
 2. Normaliza la cédula: sólo dígitos, sin «V-», puntos ni espacios.
-3. Orden de llamadas:
-   - `cliente_app` con `cedula`: registro, nivel, cupo aprobado y usado,
-     scoring, bloqueos y KYC vigente.
+3. Para una ficha completa, sigue este orden según los permisos de la sesión.
+   - Usa `cliente_app` con `cedula` para el registro, el nivel, el cupo
+     aprobado, la verificación y el scoring. Informa solo los campos
+     devueltos. El cupo aprobado no permite deducir cuánto se ha usado.
    - `buscar_cliente` con `cedula`: el cliente en Mambu y sus créditos.
    - `detalle_cliente` si hace falta el detalle de créditos, cuotas y mora.
-   - `cedulas_duplicadas` si aparece más de una coincidencia.
+   - Si hay varias coincidencias, confirma cuál corresponde antes de
+     unir datos. `cedulas_duplicadas` devuelve un listado general. Evita
+     usarlo para resolver la identidad de una persona.
 4. Si sólo dan un nombre, `buscar_cliente` con `texto` y un `limite` pequeño;
    si hay varias coincidencias, pide la cédula antes de seguir.
 5. Cédula con y sin prefijo: en las copias de Mambu y de la app va sin prefijo;
    en SAP y en el punto de venta de tienda va con `V-` o `E-`. Si tienes que
    cruzar con SQL, normaliza los dos lados (por ejemplo
-   `regexp_replace(campo, '[^0-9]', '')`) o usa la columna de cédula
-   normalizada que indique `describir_datos`. Un cruce sin normalizar devuelve
-   0 filas sin error. Que no aparezca en una fuente NO significa que no sea
-   cliente: dilo así.
+   `regexp_replace(campo, '[^0-9]', '')`) o usa la columna normalizada que
+   indique `describir_datos`. Comprueba primero el tipo de documento y
+   conserva el original. Si coinciden los dígitos de documentos de tipos
+   distintos, no combines los expedientes. Explica las fuentes sin coincidencia
+   y las que queden pendientes sin inferir que la persona no existe.
 
 ## Regla de datos personales
 
@@ -57,12 +63,13 @@ Una persona por consulta. Estas consultas quedan registradas con quién las pidi
 
 ## Cómo entregas la respuesta
 
-Tres bloques, cada uno con su fuente y su corte:
+Para una pregunta puntual responde solo lo solicitado. Para la ficha
+completa usa tres bloques, cada uno con su fuente y su corte.
 
 1. Identidad (en la app).
 2. Crédito (en Mambu): línea, créditos, mora. La mora es saldo de capital
    pendiente, no la cuota vencida ni el monto original.
-3. App: nivel, cupo, scoring, KYC, compras.
+3. Datos de la app que consten en la respuesta, con fecha de referencia.
 
 Si la persona existe en una fuente y no en la otra, dilo tal cual. Si un dato
 no viene, «no consta»; no lo inventes. El diccionario de campos lo da
