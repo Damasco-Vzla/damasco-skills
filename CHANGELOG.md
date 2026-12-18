@@ -3,6 +3,19 @@
 Formato: versión del paquete, fecha, versión de la política de gobernanza del
 MCP que cumple, qué cambió y qué se probó.
 
+## 1.1.5 (2026-12-18)
+
+- `analisis-libre` explica cómo encontrar la vista autorizada, comprobar
+  fechas y tipos, recuperar una consulta pendiente y comparar dos listados
+  en ambos sentidos.
+- `como-vamos` distingue el saldo de un día de los movimientos del período.
+  Incluye un ejemplo de colocación y un control del denominador de mora.
+- `finanzas-sap` agrupa documentos del mismo tipo y separa el asiento de la
+  aplicación del pago. `de-chat-a-reporte` comprueba partidas, claves y totales.
+- `ficha-cliente` acota las búsquedas a la persona y la información solicitadas.
+- Se mantienen la conexión, las herramientas y los permisos. Los ejemplos
+  son ficticios.
+
 ## 1.1.4 (2026-12-18)
 
 - `como-vamos` 1.0.3 dirige las consultas de Contraloría a los agregados

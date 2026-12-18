@@ -3,7 +3,7 @@ name: analisis-libre
 description: Analiza facturas de KLK, cruza cobros con órdenes de Cashea y distingue ventas, cuotas del comprador y liquidaciones. Se usa para conciliar por tienda, revisar diferencias y pagos mixtos o calcular cohortes, distribuciones e indicadores de CredoLab con SQL si ninguna herramienta responde.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.1.1'
+  version: '1.1.2'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
@@ -54,30 +54,65 @@ consulta `de-chat-a-reporte`.
    úsala: incluidas `resultado_por_rubro`, `mayor`, `balance_comprobacion`,
    `cxc`, `cxp` y `trazar_documento` para contabilidad (skill `finanzas-sap`),
    y `analisis_vigente` para el seguimiento diario.
-2. `describir_datos` del objeto antes de escribir. Los nombres de vista y de
-   columna no se adivinan.
+2. Busca por tema con `describir_datos`. Por ejemplo, para un cobro usa
+   `{"buscar":"cobro","pagina":1}`. Usa entre 2 y 60 caracteres en
+   `buscar` y sigue la paginación de la nota si hace falta. Para una
+   ficha concreta pasa solo `objeto`, con el nombre exacto de la lista.
+   Reutiliza la ficha en la misma sesión mientras sigan vigentes su rol,
+   fuente y esquema. Si el catálogo ofrece una vista que responde a
+   la pregunta, comprueba su definición antes de reconstruirla con SQL.
+   Confirma la base, los tipos, la fecha de negocio, qué representa cada
+   fila y si el corte ya está fijado. Si cambian el rol o el objeto, vuelve
+   a comprobarlo. No copies nombres de plantilla ni prefijos de otro motor.
+   En el editor de Athena una base escrita en el SQL prevalece sobre la
+   selección del menú. Comprueba también el grupo de trabajo autorizado.
 3. Reglas de SQL (Athena, dialecto Trino):
    - Filtra por período y agrupa en la consulta; nunca traigas detalle para
      sumar fuera.
    - `LIMIT` siempre. El tope de filas lo pone tu rol; si necesitas más,
      resume en la consulta.
-   - No filtres por la partición técnica de carga: usa las fechas de negocio
-     que indique `describir_datos`.
-   - Un 400 trae el error con línea y columna: corrige y reintenta sin
-     contárselo al usuario.
-   - Un 504 es una consulta demasiado grande: acota el período, agrupa menos
-     fino o parte el cálculo.
+   - Usa la fecha de negocio. Añade el filtro de carga solo si la ficha
+     de la fuente lo exige. Si hay un corte por fuente, muestra ambos.
+   - Si falta una columna, revisa su tabla y alias en la ficha. Para un
+     error de tipos, comprueba ambos operandos. Para una función desconocida,
+     comprueba su nombre y argumentos en Trino. Corrige el problema antes de
+     volver a consultar. Ante una denegación
+     o cuota agotada, detente y comunica el límite sin revelar el SQL.
+   - Si la respuesta dice «sigue» y trae `consulta_id`, espera de 30 a
+     60 segundos y usa `recoger_resultado` con ese identificador en la
+     misma sesión cuando esté disponible. No lances otra consulta en
+     paralelo. Distingue este caso de una consulta cortada. Consulta
+     [cómo recuperar el resultado](references/trampas-sql.md).
 4. Lee y traslada la respuesta:
-   - `sql_ejecutada`: muéstrala al dar la cifra, en un bloque de código.
+   - Si corresponde mostrar `sql_ejecutada`, protege los identificadores
+     personales y otros valores privados. Señala cualquier redacción.
    - `nota`, `avisos_sql` (fecha contable, tasa propia, mezcla de sociedades:
      avisan, no bloquean), `aviso_volumen`, `columnas_pii`, `sello`.
    - Si vienen 0 filas, aplica la nota del servidor (formato de cédula, carril
      en reconstrucción) antes de concluir «no hay».
-5. Si la misma llamada falla dos veces, cámbiala o pregunta al usuario: el
-   servidor frena la repetición.
+5. Evita repetir una llamada fallida sin corregir la causa. Si la
+   información disponible no alcanza, indica qué dato falta.
 6. Moneda: SAP trae moneda local y moneda de sistema en cada línea. No
    conviertas con una tasa propia salvo que el usuario lo pida; entonces el
    resultado es un `escenario` y lo dices.
+
+## Cómo elegir el nivel de detalle
+
+- **Stock.** Una fila por artículo y almacén en el mismo corte. Distingue
+  existencias físicas, unidades comprometidas y pedidos por recibir.
+  Solo combina almacenes de la misma sociedad. Pregunta por la regla de
+  disponibilidad si permite más de una interpretación.
+- **Ventas en tienda.** Cuenta facturas por sucursal y clave de documento.
+  Conserva caja y serie si forman parte de la clave. Para incluir productos
+  o medios de pago, agrupa cada detalle antes de unirlo a la cabecera.
+  Separa anulaciones y notas de crédito.
+- **Cartera.** Usa la herramienta de cartera si está disponible y resuelve
+  el pedido. Para un desglose adicional, primero cuenta préstamos únicos.
+  Al unir cuotas, conserva una sola vez el saldo de cada préstamo.
+
+Ejemplo ficticio. Una factura con tres productos y dos medios de pago genera
+seis filas si se unen ambos detalles por factura. Para calcular la venta
+cuenta una cabecera y comprueba por separado los totales de cada detalle.
 
 ## Referencias
 
@@ -88,5 +123,7 @@ consulta `de-chat-a-reporte`.
 ## Cómo entregas la respuesta
 
 Indica la cifra, la fuente, el corte y los límites que devuelve el MCP.
-Si hiciste un cálculo con SQL, incluye la consulta ejecutada e identifica el
-resultado como cálculo al vuelo pendiente de validación por el área dueña.
+Para un cálculo con SQL, explica los filtros, el nivel de detalle y la regla
+de agregación. Identifica el resultado como cálculo al vuelo pendiente de
+validación por el área dueña. Si la consulta contiene datos privados,
+comparte solo el método o una versión explícitamente anonimizada.

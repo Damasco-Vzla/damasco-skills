@@ -1,7 +1,7 @@
 {
   "name": "dacuotas",
   "displayName": "Da+Cuotas",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Skills y conexión al MCP del DWH de Da+Cuotas. Sólo lectura.",
   "author": { "name": "Corporación Damasco, Tecnología" },
   "license": "LicenseRef-Propietaria",

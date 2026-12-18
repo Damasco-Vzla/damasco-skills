@@ -98,7 +98,29 @@ factura y fecha queda pendiente de verificación. Informa aparte los pagos sin
 orden, las facturas discordantes y los pagos anteriores a la compra. No uses
 las cuotas para calcular cuánto liquidó el proveedor a la empresa.
 
-## 4. Control de entrega
+## 4. Por qué difieren dos listados
+
+Confirma primero si cada fila es un cobro, una factura o una asociación
+entre referencia y factura. Alinea intervalos, fecha de cobro o de emisión,
+tienda, caja o serie cuando aplique, moneda, anulaciones y notas de crédito.
+Conserva el número original y los ceros iniciales.
+
+1. Comprueba que cada lado contiene las claves necesarias. Una vinculación
+   propuesta por similitud no reemplaza la referencia registrada en origen.
+2. Cuenta las repeticiones de cada clave antes de unir. Compara los conjuntos
+   de claves en ambos sentidos y deja las claves incompletas aparte. Si hay
+   pagos parciales, conserva sus importes antes de agrupar por factura.
+3. Para cada diferencia comprueba la regla que la explica en ambos orígenes.
+   Si falta uno de los listados, entrega la población disponible y señala
+   lo que no se pudo contrastar.
+
+Ejemplo ficticio con una sola tienda y caja. Para la misma referencia el
+listado A incluye las facturas `001` y `002`. B contiene `002`, `003` y
+`004`. Hay una factura común, una solo en A y dos solo en B. La diferencia
+neta de una factura oculta tres casos por revisar. Ninguno prueba por sí
+solo un cobro duplicado.
+
+## 5. Control de entrega
 
 Informa las fuentes, fechas de corte, coincidencias, diferencias y excepciones.
 Si `truncado` es verdadero, hay más filas. Continúa con el `cursor` devuelto y
