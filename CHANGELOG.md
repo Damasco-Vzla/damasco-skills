@@ -3,6 +3,20 @@
 Formato: versión del paquete, fecha, versión de la política de gobernanza del
 MCP que cumple, qué cambió y qué se probó.
 
+## 1.1.6 (2026-12-19)
+
+- `analisis-libre` 1.1.3 añade `references/fuentes.md`: un mapa de las
+  fuentes del DWH con su base, la herramienta que la resuelve y cómo
+  preguntarla. Cubre Tesorería, bancos por libro SAP, el cruce KLK con SAP,
+  SAP PRODUCTIVA, SBO_IMP, costeo, KLK, Cashea, Mambu, MambuDB, ecommerce y
+  Mixia.
+- `finanzas-sap` 1.0.3 explica cuándo usar Tesorería y cuándo el libro de
+  bancos de SAP, y qué hacer si un mes no tiene libro de saldos.
+- Avisa de que la copia de ecommerce del lago está congelada desde el
+  8-dic-2026 y remite a las tablas al día del espejo de Mambu.
+- Se mantienen la conexión, las herramientas y los permisos. Los ejemplos
+  son ficticios.
+
 ## 1.1.5 (2026-12-18)
 
 - `analisis-libre` explica cómo encontrar la vista autorizada, comprobar

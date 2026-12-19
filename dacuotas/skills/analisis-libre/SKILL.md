@@ -3,7 +3,7 @@ name: analisis-libre
 description: Analiza facturas de KLK, cruza cobros con órdenes de Cashea y distingue ventas, cuotas del comprador y liquidaciones. Se usa para conciliar por tienda, revisar diferencias y pagos mixtos o calcular cohortes, distribuciones e indicadores de CredoLab con SQL si ninguna herramienta responde.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.1.2'
+  version: '1.1.3'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
@@ -11,6 +11,7 @@ metadata:
 
 Elige primero la herramienta de negocio disponible para el rol. Recurre a
 `consultar_sql` para cálculos de solo lectura que el catálogo no resuelva.
+Si no sabes en qué base está un dato, lee `references/fuentes.md`.
 
 ## Reglas fijas
 
@@ -116,6 +117,9 @@ cuenta una cabecera y comprueba por separado los totales de cada detalle.
 
 ## Referencias
 
+- `references/fuentes.md`: dónde está cada fuente del DWH (Tesorería,
+  bancos, cruce KLK con SAP, SAP, costeo, KLK, Cashea, Mambu, ecommerce,
+  Mixia), qué herramienta la resuelve y cómo preguntarla.
 - `references/trampas-sql.md`: las trampas que más cifras falsas han dado.
 - `references/recetas-credolab.md`: cómo leer los insights de CredoLab
   (score nativo, PD, alertas de fraude, apps de riesgo).

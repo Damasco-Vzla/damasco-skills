@@ -3,7 +3,7 @@ name: finanzas-sap
 description: Contabilidad de SAP de Damasco, libro mayor, balance de comprobación, resultado del mes por rubro, cuentas por cobrar y por pagar, trazar una factura o un pago. Úsala ante «mayor», «balance», «cuánto vendimos o gastamos en el mes contable», «CxC», «CxP», «traza este documento». Una sociedad por consulta.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.0.2'
+  version: '1.0.3'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
@@ -29,6 +29,12 @@ Contabilidad.
 ## Antes de llamar
 
 - Consulta `listar_metricas` y comprueba las herramientas disponibles para tu rol. Para conciliación KLK y SAP, si el rol ofrece las vistas de `contraloria_cruce`, usa `describir_datos` y `consultar_sql` sobre ellas según la guía `analisis-libre`.
+- Tesorería y bancos: empieza por `tesoreria_cobertura` y usa
+  `tesoreria_saldos` para el saldo de un mes según la carpeta de Tesorería.
+  `bancos_posicion` y `bancos_flujo` dan el libro de SAP, no el saldo del
+  banco. Si `tesoreria_saldos` devuelve `SIN_LIBRO_SALDOS`, ese mes no tiene
+  libro de saldos: dilo y no respondas 0. El mapa de todas las fuentes está
+  en `references/fuentes.md` de la skill `analisis-libre`.
 - Sociedad obligatoria y única: Productiva o Importadora. No se suman entre
   sí. Si el usuario no la dijo, pregúntala.
 - Período en fechas contables (AAAA-MM o AAAA-MM-DD). Si puede no estar
