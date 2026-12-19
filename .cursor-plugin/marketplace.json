@@ -3,7 +3,7 @@
   "owner": { "name": "Corporación Damasco, Tecnología" },
   "metadata": {
     "description": "Skills y conexión al MCP del DWH de Da+Cuotas.",
-    "version": "1.1.5"
+    "version": "1.1.6"
   },
   "plugins": [
     {
