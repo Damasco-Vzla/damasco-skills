@@ -3,6 +3,15 @@
 Formato: versión del paquete, fecha, versión de la política de gobernanza del
 MCP que cumple, qué cambió y qué se probó.
 
+## 1.1.7 (2026-12-19)
+
+- `analisis-libre` 1.1.4: `espejo_pbi.ecommerce_*` deja de ser la copia
+  congelada de DMDB. Desde el 19-dic-2026 son vistas sobre
+  `espejo_mambu.sql_*` (RDS de la app, copia horaria) con las mismas
+  columnas. Existencias se refresca una vez al día. Ítem 343.
+- Se mantienen la conexión, las herramientas y los permisos. Los ejemplos
+  son ficticios.
+
 ## 1.1.6 (2026-12-19)
 
 - `analisis-libre` 1.1.3 añade `references/fuentes.md`: un mapa de las

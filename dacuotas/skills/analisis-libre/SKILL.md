@@ -3,7 +3,7 @@ name: analisis-libre
 description: Analiza facturas de KLK, cruza cobros con órdenes de Cashea y distingue ventas, cuotas del comprador y liquidaciones. Se usa para conciliar por tienda, revisar diferencias y pagos mixtos o calcular cohortes, distribuciones e indicadores de CredoLab con SQL si ninguna herramienta responde.
 license: Propietaria. Ver LICENSE.md del repositorio.
 metadata:
-  version: '1.1.3'
+  version: '1.1.4'
   repositorio: 'https://github.com/Damasco-Vzla/damasco-skills'
 ---
 
