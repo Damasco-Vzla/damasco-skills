@@ -10,6 +10,8 @@ MCP que cumple, qué cambió y qué se probó.
   preguntarla. Cubre Tesorería, bancos por libro SAP, el cruce KLK con SAP,
   SAP PRODUCTIVA, SBO_IMP, costeo, KLK, Cashea, Mambu, MambuDB, ecommerce y
   Mixia.
+- `finanzas-sap` 1.0.3 explica cuándo usar Tesorería y cuándo el libro de
+  bancos de SAP, y qué hacer si un mes no tiene libro de saldos.
 - Avisa de que la copia de ecommerce del lago está congelada desde el
   8-dic-2026 y remite a las tablas al día del espejo de Mambu.
 - Se mantienen la conexión, las herramientas y los permisos. Los ejemplos
