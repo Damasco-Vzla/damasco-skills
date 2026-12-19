@@ -32,7 +32,7 @@ columnas y las descripciones de allí mandan sobre este mapa.
 | Cashea                         | `espejo_pbi.cashea_*`, `contraloria`                               | `klk_conciliacion_cashea`                                          | Órdenes, pagos, cuotas y recompras. Copia diaria. Para el cruce con KLK, la herramienta; para el detalle, SQL.                                                                                                                                                                                                                         |
 | Mambu (cartera BNPL)           | `espejo_mambu`                                                     | métricas de cartera de `listar_metricas`                           | Préstamos, cuotas, pagos y clientes ya limpios. Para saldos, mora y colocación usa la métrica antes que SQL, y cita su corte.                                                                                                                                                                                                          |
 | MambuDB                        | `espejo_pbi.mambudb_*`                                             | `consultar_sql`                                                    | Copia cruda diaria del SQL MambuDB: clientes, créditos, cuotas, pagos y equipos de Ventia. Para la cartera usa antes `espejo_mambu`, que ya está limpia.                                                                                                                                                                               |
-| Ecommerce (app y web)          | `espejo_mambu.sql_*`                                               | `consultar_sql`                                                    | Pedidos, líneas, usuarios y favoritos al día salen de `espejo_mambu.sql_*`. Las tablas `espejo_pbi.ecommerce_*` son una copia congelada el 8-dic-2026: no las uses para datos actuales ni cruces sus ids con `sql_*`.                                                                                                                  |
+| Ecommerce (app y web) | `espejo_mambu.sql_*` o `espejo_pbi.ecommerce_*` | `consultar_sql` | Pedidos, líneas, usuarios y favoritos salen del RDS de la app (copia horaria). Desde el 19-dic-2026 `espejo_pbi.ecommerce_*` son vistas sobre `espejo_mambu.sql_*` con el formato de siempre; ya no son la copia de DMDB. Existencias se refresca una vez al día. No cruces sus ids con los de DMDB. |
 | Mixia (equipos vendidos)       | `mixia_traza`                                                      | `consultar_sql` (solo admin)                                       | Une cada equipo con su préstamo por corte. Hay corte los días 12 y 28: filtra siempre por el último corte completo de `equipo_venta_cortes`. Lleva datos de personas: solo la persona por la que se pregunta, salvo «BUEN USO (admin)».                                                                                                |
 
 ## Preguntas de ejemplo (ficticias)
@@ -41,7 +41,8 @@ columnas y las descripciones de allí mandan sobre este mapa.
   `tesoreria_saldos` para el mes y `bancos_posicion` para el libro. Da las dos
   cifras con su corte y la diferencia, sin elegir una.
 - «¿Cuántos pedidos de la app hubo ayer?»: `consultar_sql` sobre
-  `espejo_mambu.sql_*`, nunca sobre `espejo_pbi.ecommerce_*`.
+  `espejo_mambu.sql_*` o su vista `espejo_pbi.ecommerce_pedidos_ln`;
+  da el corte del carril sql.
 - «¿Qué facturas de KLK de la tienda X no están en SAP?»: `klk_sap_cruce` con
   `detalle` y el filtro de estado.
 - «¿Qué equipos vendidos con Mixia no tienen préstamo?»: `consultar_sql` sobre
