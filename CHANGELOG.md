@@ -3,6 +3,16 @@
 Formato: versión del paquete, fecha, versión de la política de gobernanza del
 MCP que cumple, qué cambió y qué se probó.
 
+## 1.1.8 (2026-12-20)
+
+- `analisis-libre` 1.1.5: en las reglas de SQL, una sola sentencia sin `;`
+  final, listas largas en varias llamadas y nada de `information_schema` ni
+  `SHOW` (la estructura sale de `describir_datos`). Son los rechazos más
+  repetidos que se corrigen en el texto del modelo: 124 por punto y coma,
+  68 por longitud y 34 por `information_schema` del 6 al 19 de diciembre.
+  Ítem 353, rec. 5.
+- Se mantienen la conexión, las herramientas y los permisos.
+
 ## 1.1.7 (2026-12-19)
 
 - `analisis-libre` 1.1.4: `espejo_pbi.ecommerce_*` deja de ser la copia
